@@ -5,7 +5,7 @@ Website satu halaman berisi tips, trik, dan AI untuk pekerjaan admin dan tugas h
 ## Isi
 - Tips & Trik AI (9 tips) dengan langkah, prompt contoh, dan kesalahan umum
 - Pembuat prompt interaktif
-- Tiga file gratis yang bisa diunduh sebagai PDF
+- Lima file gratis yang bisa diunduh sebagai PDF (termasuk ebook Jago Excel Lebih Cepat)
 - Jalur belajar dari dasar sampai mahir
 - Animasi yang bisa dimatikan lewat tombol "Animasi"
 
