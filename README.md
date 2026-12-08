@@ -6,6 +6,7 @@ Website satu halaman berisi tips, trik, dan AI untuk pekerjaan admin dan tugas h
 - Tips & Trik AI (9 tips) dengan langkah, prompt contoh, dan kesalahan umum
 - Pembuat prompt interaktif
 - Lima file gratis yang bisa diunduh sebagai PDF (termasuk ebook Jago Excel Lebih Cepat)
+- Tools gratis Pembuat Prompt Poster dan Banner UMKM (`prompt-banner-umkm.html`) untuk ChatGPT dan Google Flow
 - Jalur belajar dari dasar sampai mahir
 - Animasi yang bisa dimatikan lewat tombol "Animasi"
 
