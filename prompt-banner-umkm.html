@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Prompt Poster dan Banner UMKM</title>
+<meta name="description" content="Pembuat prompt poster, banner, spanduk, dan ucapan hari besar untuk UMKM. Dua pilihan: ChatGPT dan Google Flow.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111418;--mut:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--acc:#2563eb;--accsoft:#eff4ff;--warn:#b45309;--warnbg:#fff7e6;--r:10px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 64px}
+header{padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:24px}
+h1{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;color:var(--mut);max-width:62ch}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-top:18px;background:#fff;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:10px 16px;border-radius:9px;cursor:pointer;text-align:left;min-height:44px}
+.seg button b{display:block;font-weight:600;font-size:14px}
+.seg button span{display:block;font-size:12px;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[aria-pressed=true] span{color:#cfd3da}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:20px}
+.sec{border:1px solid var(--line);border-radius:14px;padding:18px}
+.sec h2{font-size:13px;font-weight:600;margin:0 0 14px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fmt{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;min-height:56px}
+.fmt b{display:block;font-size:14px;font-weight:600}
+.fmt span{display:block;font-size:12px;color:var(--mut)}
+.fmt:hover{border-color:#c4c9d2}
+.fmt[aria-pressed=true]{border-color:var(--acc);background:var(--accsoft);box-shadow:inset 0 0 0 1px var(--acc)}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.fld:last-child{margin-bottom:0}
+.fld label,.lbl{font-size:13px;font-weight:600}
+.fld .opt{font-weight:400;color:var(--mut)}
+.hint{font-size:12px;color:var(--mut)}
+input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;background:#fff;min-height:44px}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px;border-color:var(--acc)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.sw{display:flex;align-items:center;gap:8px}
+.sw i{display:inline-flex;width:30px;height:16px;border-radius:4px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+.sw i s{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer;margin-bottom:10px}
+.chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
+.chk small{display:block;color:var(--mut);font-size:12px}
+.sub{border-left:2px solid var(--line);padding-left:14px;margin:4px 0 14px}
+.logo-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.logo-box figure{margin:0}
+.logo-box figcaption{font-size:12px;color:var(--mut);margin-bottom:4px}
+.pv{border:1px solid var(--line);border-radius:10px;min-height:110px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.pv.ck{background-color:#fff;background-image:linear-gradient(45deg,#e8eaee 25%,transparent 25%,transparent 75%,#e8eaee 75%),linear-gradient(45deg,#e8eaee 25%,transparent 25%,transparent 75%,#e8eaee 75%);background-size:16px 16px;background-position:0 0,8px 8px}
+.pv img{max-width:100%;max-height:160px;display:block}
+.pv.pick img{cursor:crosshair}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:14px;min-height:44px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{border-color:#c4c9d2}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri:hover{background:#000}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:13px}
+.out{position:sticky;top:16px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:900px){.out{position:static}}
+.pbox{border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:16px;max-height:460px;overflow:auto}
+.pbox pre{margin:0;white-space:pre-wrap;word-break:break-word;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+.note{font-size:13px;border-radius:10px;padding:10px 12px;background:var(--soft);color:#3b4350}
+.note.w{background:var(--warnbg);color:var(--warn)}
+.steps{margin:0;padding-left:18px;font-size:13px;color:#3b4350}
+.steps li{margin:3px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details[open] summary{margin-bottom:10px}
+details .pbox{max-height:260px;margin-top:8px}
+.ex{display:inline-block;font-size:11px;font-weight:600;background:var(--accsoft);color:var(--acc);border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;z-index:9}
+#toast.on{opacity:1}
+.ft{margin-top:32px;font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Prompt Poster dan Banner UMKM <span class="ex" id="exTag" hidden>contoh data</span></h1>
+  <p>Isi kolom yang muncul sesuai kebutuhan, lalu salin prompt dan tempel di ChatGPT atau Google Flow. Gambar dibuat di sana, bukan di halaman ini.</p>
+  <div class="seg" role="group" aria-label="Pilih tujuan">
+    <button type="button" id="tgGpt" aria-pressed="true"><b>ChatGPT</b><span>Gambar dari chatgpt.com</span></button>
+    <button type="button" id="tgFlow" aria-pressed="false"><b>Google Flow</b><span>Gambar Nano Banana dan video Veo</span></button>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="col" id="left">
+    <section class="sec"><h2>1. Mau bikin apa</h2><div class="fmts" id="fmts"></div></section>
+    <section class="sec"><h2>2. Isi</h2><div id="fields"></div>
+      <div class="acts" style="margin-top:14px"><button type="button" class="btn sm" id="btnClear">Kosongkan semua isi</button></div>
+    </section>
+    <section class="sec"><h2>3. Latar belakang</h2>
+      <div class="fld"><span class="lbl">Jenis latar</span><div class="chips" id="bgs"></div><span class="hint" id="bgHint"></span></div>
+      <div class="fld"><span class="lbl">Kepadatan elemen</span><div class="chips" id="dens"></div></div>
+    </section>
+    <section class="sec"><h2>4. Logo dan foto</h2>
+      <div class="fld"><label for="logoFile">Logo usaha <span class="opt">(opsional)</span></label>
+        <input type="file" id="logoFile" accept="image/*">
+        <span class="hint">Latar logo dihapus otomatis di perangkat kamu. Tidak ada yang dikirim ke server.</span></div>
+      <div id="logoPanel" hidden>
+        <div class="logo-box">
+          <figure><figcaption>Asli (klik untuk memilih warna latar)</figcaption><div class="pv pick"><img id="logoOrig" alt="Logo asli"></div></figure>
+          <figure><figcaption>Hasil tanpa latar</figcaption><div class="pv ck"><img id="logoRes" alt="Logo tanpa latar"></div></figure>
+        </div>
+        <div class="fld"><label for="tol">Kekuatan hapus latar: <span id="tolV">45</span></label><input type="range" id="tol" min="8" max="120" value="45"></div>
+        <label class="chk"><input type="checkbox" id="inter"><span>Hapus juga warna latar yang ada di bagian dalam logo<small>Untuk logo dengan lubang atau rongga berwarna sama dengan latar.</small></span></label>
+        <div class="acts"><button type="button" class="btn sm" id="logoCopy">Salin logo PNG</button><button type="button" class="btn sm" id="logoDel">Hapus logo</button></div>
+        <p class="hint" id="logoMsg"></p>
+        <div class="fld" style="margin-top:12px"><span class="lbl">Logo ditaruh bagaimana</span>
+          <div class="chips" id="logoMode"></div><span class="hint" id="logoModeHint"></span></div>
+        <div class="row2">
+          <div class="fld"><label for="logoPos">Posisi</label><select id="logoPos"></select></div>
+          <div class="fld"><label for="logoSize">Ukuran</label><select id="logoSize"></select></div>
+        </div>
+      </div>
+      <label class="chk" style="margin-top:12px"><input type="checkbox" id="refPhoto"><span>Saya punya foto produk untuk dilampirkan<small>Bentuk dan kemasan produk akan mengikuti foto itu.</small></span></label>
+    </section>
+    <section class="sec"><h2>5. Gaya</h2>
+      <div class="fld"><label for="biz">Jenis usaha</label><select id="biz"></select></div>
+      <div class="fld"><span class="lbl">Gaya visual</span><div class="chips" id="styles"></div></div>
+      <div class="fld"><span class="lbl">Warna</span><div class="chips" id="cols"></div></div>
+      <div class="fld" id="colCustomWrap" hidden><label for="colCustom">Warna sendiri</label><input type="text" id="colCustom" placeholder="mis. hijau sage dan krem"></div>
+      <div id="opts"></div>
+    </section>
+  </div>
+
+  <div class="out" id="right">
+    <div class="meta" id="meta"></div>
+    <div class="pbox"><pre id="prompt"></pre></div>
+    <div class="acts"><button type="button" class="btn pri" id="btnCopy">Salin prompt</button><a class="btn" id="btnOpen" href="#" target="_blank" rel="noopener">Buka ChatGPT</a></div>
+    <div id="notes"></div>
+    <ol class="steps" id="how"></ol>
+    <details id="dxText" hidden><summary>Teks untuk ditambahkan sendiri (Canva, CapCut)</summary><div class="pbox"><pre id="extraText"></pre></div><div class="acts" style="margin-top:8px"><button type="button" class="btn sm" id="copyExtra">Salin teks</button></div></details>
+    <details><summary>Bantu cari kata promosi</summary><p class="hint">Tempel ini di ChatGPT atau Gemini untuk dapat 5 pilihan judul, lalu isi ke kolom di kiri.</p><div class="pbox"><pre id="headPrompt"></pre></div><div class="acts" style="margin-top:8px"><button type="button" class="btn sm" id="copyHead">Salin</button></div></details>
+    <details><summary>Cek sebelum diposting</summary><ol class="steps">
+      <li>Periksa ejaan nama usaha, nama produk, harga, tanggal, dan nomor WhatsApp huruf demi huruf. Teks buatan AI masih bisa salah.</li>
+      <li>Pastikan logo tidak berubah bentuk atau huruf. Kalau berubah, pakai mode sisakan ruang kosong lalu tempel logo asli di Canva.</li>
+      <li>Untuk cetak, ekspor ulang dengan ukuran asli. Hasil AI sering kurang tajam untuk spanduk besar.</li>
+      <li>Di Instagram, beri label konten AI bila gambar terlihat seperti foto nyata.</li>
+    </ol></details>
+  </div>
+</div>
+<p class="ft"><a href="index.html">Kembali ke Belajar Bareng Hardi</a> | Prompt belum diuji ke semua versi ChatGPT dan Flow. Hasil bisa berbeda, jadi coba ulang atau ubah sedikit bila kurang pas.</p>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+//#PURE-START
+var TXT = {outlet:'Nama usaha',tagline:'Slogan',headline:'Judul utama',discount:'Diskon',price:'Harga promo',priceOld:'Harga normal (dicoret)',period:'Periode',stock:'Syarat',features:'Keunggulan',cta:'Tombol ajakan',contact:'Kontak',address:'Alamat',hours:'Jam buka',launch:'Tanggal rilis',menuItems:'Daftar menu',quote:'Kutipan pelanggan',customer:'Nama pelanggan',rating:'Rating',greeting:'Ucapan',sender:'Dari',note:'Info tambahan'};
+var SHORT = {outlet:'nama usaha',tagline:'slogan',headline:'judul utama',discount:'diskon',price:'harga promo',priceOld:'harga coret',period:'periode',stock:'syarat',features:'keunggulan',cta:'tombol ajakan',contact:'kontak',address:'alamat',hours:'jam buka',launch:'tanggal rilis',menuItems:'daftar menu',quote:'kutipan',customer:'nama pelanggan',rating:'bintang',greeting:'ucapan',sender:'pengirim',note:'info tambahan',products:'nama produk'};
+var LISTY = {features:1,menuItems:1};
+
+var FIELDS = {
+ outlet:{l:'Nama usaha atau outlet',t:'text',ph:'mis. Senja Kopi'},
+ tagline:{l:'Slogan',t:'text',ph:'mis. Ngopi santai, harga bersahabat'},
+ products:{l:'Nama produk',t:'area',ph:'Satu produk per baris, maksimal 8',hint:'Boleh dikosongkan. Cocok untuk 1 sampai 8 produk.'},
+ headline:{l:'Judul atau kata promosi',t:'text',ph:'mis. Promo Gajian'},
+ discount:{l:'Diskon',t:'text',ph:'mis. Diskon 25%'},
+ price:{l:'Harga promo',t:'text',ph:'mis. Mulai 15rb'},
+ priceOld:{l:'Harga normal (dicoret)',t:'text',ph:'mis. 20rb'},
+ period:{l:'Periode atau batas waktu',t:'text',ph:'mis. Sampai 20 Desember'},
+ stock:{l:'Syarat atau stok terbatas',t:'text',ph:'mis. Stok terbatas, S&K berlaku'},
+ features:{l:'Keunggulan',t:'area',ph:'Satu per baris, maksimal 3',hint:'Singkat saja, mis. Tanpa pengawet.'},
+ cta:{l:'Ajakan bertindak',t:'text',ph:'mis. Pesan via WhatsApp',list:['Pesan via WhatsApp','Order sekarang','Kunjungi toko kami','Klik link di bio','Beli sekarang','Chat untuk pesan']},
+ contact:{l:'WhatsApp atau Instagram',t:'text',ph:'mis. 0812-3456-7890'},
+ address:{l:'Alamat',t:'text',ph:'mis. Jl. Melati No. 12, Bandung'},
+ hours:{l:'Jam buka',t:'text',ph:'mis. Setiap hari 09.00 - 21.00'},
+ platform:{l:'Dipasang di',t:'sel',opts:['Shopee','Tokopedia','TikTok Shop','Lazada','Website sendiri','Lainnya']},
+ launch:{l:'Tanggal rilis',t:'text',ph:'mis. Mulai 1 Januari'},
+ menuItems:{l:'Menu dan harga',t:'area',ph:'Satu per baris, mis. Kopi Susu - 18rb',hint:'Maksimal sekitar 10 baris supaya tetap terbaca.'},
+ quote:{l:'Kutipan pelanggan',t:'area',ph:'mis. Rasanya konsisten, selalu pesan lagi.',hint:'Tulis ulasan asli saja.'},
+ customer:{l:'Nama pelanggan',t:'text',ph:'mis. Rina, Bandung'},
+ rating:{l:'Rating bintang',t:'sel',opts:['5','4','3']},
+ holiday:{l:'Hari besar',t:'holiday'},
+ greeting:{l:'Kalimat ucapan',t:'area',ph:'Terisi otomatis sesuai hari besar, boleh diubah'},
+ sender:{l:'Dari',t:'text',ph:'mis. Keluarga Besar Senja Kopi'},
+ note:{l:'Info tambahan',t:'text',ph:'mis. Toko libur 30 Maret sampai 3 April'},
+ size:{l:'Ukuran',t:'size'},
+ motion:{l:'Gerakan video',t:'sel',opts:['Produk diputar pelan dengan uap atau percikan','Tangan menyajikan produk ke meja','Proses pembuatan singkat','Suasana toko ramai dan hangat','Unboxing paket produk']}
+};
+
+var SIZES = {'Spanduk 3 x 1 m':'3:1','Spanduk 2 x 1 m':'2:1','X-banner 60 x 160 cm':'3:8','X-banner 80 x 180 cm':'4:9','Roll-up 85 x 200 cm':'17:40'};
+
+var FORMATS = [
+ {id:'poster-promo',l:'Poster promo',sub:'Feed IG dan WA',use:'poster promosi produk',ratios:['4:5','1:1','9:16'],safe:'auto',
+  fields:[{id:'outlet',req:1},'headline','products','discount','price','priceOld','period','cta','contact'],hier:['headline','discount','price','products','priceOld','period','cta','contact','outlet']},
+ {id:'poster-diskon',l:'Poster diskon',sub:'Fokus angka diskon',use:'poster diskon besar',ratios:['4:5','1:1','9:16'],safe:'auto',
+  fields:[{id:'outlet',req:1},'headline',{id:'discount',req:1},'products','period','stock','cta','contact'],hier:['discount','headline','products','period','stock','cta','contact','outlet']},
+ {id:'banner-toko',l:'Banner toko',sub:'Dipajang di depan toko',use:'banner lebar untuk dipajang di toko',ratios:['3:1','2:1'],safe:'',
+  fields:[{id:'outlet',req:1},'tagline','headline','products','hours','address','contact'],hier:['outlet','headline','tagline','products','hours','address','contact'],productHint:'Kosongkan bila banner hanya menampilkan nama toko dan suasana.'},
+ {id:'banner-web',l:'Banner marketplace',sub:'Shopee, Tokopedia, web',use:'banner lebar untuk halaman toko online',ratios:['3:1','2:1','16:9'],safe:'',
+  fields:[{id:'outlet',req:1},'platform','headline','products','discount','period','cta'],hier:['headline','discount','products','period','cta','outlet']},
+ {id:'produk-baru',l:'Produk baru',sub:'Peluncuran produk',use:'poster peluncuran produk baru',ratios:['4:5','1:1','9:16'],safe:'auto',
+  fields:[{id:'outlet',req:1},{id:'products',l:'Nama produk baru',req:1,ph:'Satu produk saja'},'headline','features','launch','price','cta','contact'],hier:['products','headline','features','launch','price','cta','contact','outlet']},
+ {id:'story',l:'Story dan Reels',sub:'Vertikal 9:16',use:'gambar vertikal untuk Instagram Story',ratios:['9:16'],safe:'story',
+  fields:[{id:'outlet',req:1},'headline','products','discount','period','cta','contact'],hier:['headline','discount','products','period','cta','contact','outlet']},
+ {id:'spanduk',l:'Spanduk dan X-banner',sub:'Untuk dicetak',use:'desain spanduk untuk dicetak',ratios:[],safe:'',print:1,qr:1,
+  fields:[{id:'outlet',req:1},'size','headline','products','discount','address','hours','contact'],hier:['outlet','headline','discount','products','hours','address','contact']},
+ {id:'menu',l:'Daftar menu',sub:'Menu dan harga',use:'poster daftar menu',ratios:['4:5','9:16'],safe:'auto',qr:1,
+  fields:[{id:'outlet',req:1},'tagline',{id:'menuItems',req:1},'address','hours','contact'],hier:['outlet','tagline','menuItems','address','hours','contact']},
+ {id:'testimoni',l:'Testimoni',sub:'Ulasan pelanggan',use:'poster testimoni pelanggan',ratios:['1:1','4:5'],safe:'auto',
+  fields:[{id:'outlet',req:1},{id:'quote',req:1},'customer','rating','cta','contact'],hier:['quote','rating','customer','cta','contact','outlet']},
+ {id:'ucapan',l:'Ucapan hari besar',sub:'Lebaran, Natal, dan lainnya',use:'kartu ucapan hari besar',ratios:['4:5','9:16','1:1'],safe:'auto',
+  fields:['holiday',{id:'greeting',req:1},{id:'outlet',l:'Nama usaha',opt:1,ph:'mis. Senja Kopi'},'sender','note',{id:'discount',l:'Promo hari besar',opt:1,ph:'mis. Diskon 20% selama Ramadan'},'contact'],hier:['greeting','sender','outlet','discount','note','contact']},
+ {id:'video',l:'Video promo pendek',sub:'Veo, 8 detik',use:'video promosi pendek',ratios:['9:16','16:9'],safe:'',flowOnly:1,video:1,
+  fields:[{id:'outlet',req:1},'products','motion','headline'],hier:[]}
+];
+
+var HOL = {
+ idulfitri:{l:'Idulfitri atau Lebaran',g:'Selamat Hari Raya Idulfitri. Mohon Maaf Lahir dan Batin',deco:'ketupat, bulan sabit, pelita atau lentera, ornamen geometris halus, bunga melati',pal:'hijau tua, krem, dan emas'},
+ idul_adha:{l:'Idul Adha',g:'Selamat Hari Raya Idul Adha',deco:'bulan sabit, bintang, pelita, ornamen geometris halus, siluet kubah masjid sederhana',pal:'hijau zamrud, putih, dan emas'},
+ ramadan:{l:'Ramadan',g:'Selamat Menunaikan Ibadah Puasa',deco:'bulan sabit, bintang, lentera, kurma, ornamen geometris halus',pal:'biru malam, ungu tua, dan emas'},
+ natal:{l:'Natal',g:'Selamat Hari Natal',deco:'pohon cemara, bintang, bola hias, pita, lonceng, lampu kelap-kelip',pal:'merah, hijau tua, dan emas'},
+ tahunbaru:{l:'Tahun Baru',g:'Selamat Tahun Baru 2027',deco:'kembang api, konfeti, bintang, balon, kilau emas',pal:'hitam, emas, dan putih'},
+ imlek:{l:'Imlek',g:'Gong Xi Fa Cai',deco:'lampion merah, angpao, bunga plum, awan bergaya tradisional, koin emas',pal:'merah dan emas'},
+ kemerdekaan:{l:'Kemerdekaan RI',g:'Dirgahayu Republik Indonesia',deco:'bendera merah putih, pita, bambu runcing sebagai siluet sederhana, ornamen batik',pal:'merah, putih'},
+ hariibu:{l:'Hari Ibu',g:'Selamat Hari Ibu',deco:'bunga, kelopak, pita, ornamen lembut bergaya cat air',pal:'merah muda, krem, dan hijau lembut'},
+ paskah:{l:'Paskah',g:'Selamat Paskah',deco:'telur hias, bunga musim semi, tunas hijau, kelinci gaya ilustrasi sederhana',pal:'pastel kuning, hijau, dan putih'},
+ waisak:{l:'Waisak',g:'Selamat Hari Raya Waisak',deco:'bunga teratai, lilin, cahaya lembut, ornamen sederhana',pal:'putih, kuning keemasan, dan oranye lembut'},
+ nyepi:{l:'Nyepi',g:'Selamat Hari Raya Nyepi',deco:'ornamen ukiran Bali halus, bunga kamboja, dupa dan sesajen gaya ilustrasi sederhana',pal:'merah bata, emas, dan hitam'},
+ lain:{l:'Lainnya',g:'',deco:'dekorasi yang sesuai dengan suasana ucapan',pal:'serasi dengan jenis usaha'}
+};
+
+var BG = [
+ {id:'ai',l:'Pilihkan otomatis',d:'Pilih latar yang paling cocok dengan jenis usaha dan gaya.'},
+ {id:'putih',l:'Putih bersih',d:'Latar putih polos dengan bayangan lembut. Aman untuk marketplace.'},
+ {id:'polos',l:'Warna polos atau gradasi',d:'Satu warna atau gradasi halus sesuai palet.'},
+ {id:'studio',l:'Studio produk',d:'Permukaan meja dengan bayangan alami, seperti foto studio.'},
+ {id:'suasana',l:'Suasana usaha',d:'Latar buram yang menggambarkan tempat usaha.'},
+ {id:'pola',l:'Pola halus',d:'Pola berulang yang tipis supaya teks tetap terbaca.'},
+ {id:'tema',l:'Dekorasi tema',d:'Dekorasi sesuai momen, cocok untuk ucapan dan promo musiman.'},
+ {id:'foto',l:'Foto saya sendiri',d:'Lampirkan foto latar, lalu desain disusun di atasnya.'}
+];
+var DENS = [{id:'min',l:'Lega'},{id:'seimbang',l:'Seimbang'},{id:'ramai',l:'Ramai'}];
+var BIZ = [
+ {id:'fnb',l:'Makanan dan minuman',cue:'makanan atau minuman yang tampak segar, hangat, dan menggugah selera'},
+ {id:'kopi',l:'Kopi dan kafe',cue:'suasana kafe hangat dengan gelas kopi, biji kopi, dan uap tipis'},
+ {id:'fashion',l:'Fashion',cue:'busana dan aksesori ditata rapi dengan tekstur kain yang jelas'},
+ {id:'muslim',l:'Fashion muslim',cue:'busana muslim dengan lipatan kain yang jatuh anggun dan warna lembut'},
+ {id:'kecantikan',l:'Kecantikan dan perawatan',cue:'produk perawatan bersih dan mewah dengan tetesan atau tekstur krim'},
+ {id:'kerajinan',l:'Kerajinan dan handmade',cue:'barang buatan tangan dengan tekstur bahan alami dan detail jahitan atau anyaman'},
+ {id:'jasa',l:'Jasa dan layanan',cue:'suasana layanan yang ramah dan profesional, tanpa wajah orang yang detail'},
+ {id:'lain',l:'Lainnya',cue:'produk ditampilkan jelas dan menarik'}
+];
+var STYLES = [
+ {id:'elegan',l:'Elegan',m:'minimalis, mewah, tenang',d:'minimalis dan mewah, banyak ruang kosong, tipografi serif atau sans tipis dengan jarak huruf lega'},
+ {id:'pop',l:'Pop dan ceria',m:'cerah, ceria, energik',d:'warna cerah kontras, bentuk bulat, sticker, dan huruf tebal yang ramah'},
+ {id:'pastel',l:'Pastel lembut',m:'lembut, pastel, kekinian',d:'warna pastel, sudut membulat, bayangan halus, nuansa kekinian'},
+ {id:'gelap',l:'Gelap premium',m:'gelap premium, dramatis, kilau emas',d:'latar gelap dengan aksen emas atau neon tipis dan pencahayaan dramatis'},
+ {id:'natural',l:'Natural',m:'natural, organik, hangat',d:'warna tanah, daun, tekstur kertas atau kayu, kesan organik dan jujur'},
+ {id:'brutal',l:'Berani',m:'berani, kontras tinggi, modern',d:'blok warna besar, huruf sangat tebal, garis hitam tegas, kesan editorial modern'}
+];
+var COLORS = [
+ {id:'ai',l:'Otomatis',c:[]},
+ {id:'logo',l:'Ikuti warna logo',c:[],needLogo:1},
+ {id:'hangat',l:'Hangat',c:['#C8742B','#F3E3CF','#3B2A1E']},
+ {id:'hijau',l:'Hijau segar',c:['#2F6B4F','#E9F2E4','#F4B63F']},
+ {id:'biru',l:'Biru bersih',c:['#2447F5','#EAF0FF','#111827']},
+ {id:'merah',l:'Merah berani',c:['#D62B2B','#FFF1E8','#1B1B1B']},
+ {id:'pink',l:'Merah muda',c:['#E86A92','#FFE9F0','#7A2E4B']},
+ {id:'mono',l:'Hitam putih',c:['#111111','#F4F4F2','#8A8A8A']},
+ {id:'custom',l:'Tulis sendiri',c:[]}
+];
+var LOGO_POS = ['pojok kiri atas','pojok kanan atas','tengah atas','pojok kiri bawah','pojok kanan bawah','tengah bawah'];
+var LOGO_SIZE = ['kecil (sekitar 10% lebar)','sedang (sekitar 16% lebar)','besar (sekitar 24% lebar)'];
+var RECSIZE = {'4:5':'1080 x 1350 px','9:16':'1080 x 1920 px','1:1':'1080 x 1080 px','3:1':'1920 x 640 px','2:1':'1600 x 800 px','16:9':'1920 x 1080 px'};
+
+function $F(id){for(var i=0;i<FORMATS.length;i++)if(FORMATS[i].id===id)return FORMATS[i];return FORMATS[0];}
+function $B(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return a[0];}
+function lines(s){return String(s||'').split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function val(S,id){return String(S.vals[id]==null?'':S.vals[id]).trim();}
+function fid(fd){return typeof fd==='string'?fd:fd.id;}
+function fieldDef(fd){var id=fid(fd),b=FIELDS[id],o={id:id,l:b.l,t:b.t,ph:b.ph,hint:b.hint,opts:b.opts,list:b.list,req:0,opt:0};if(typeof fd==='object'){for(var k in fd)o[k]=fd[k];}return o;}
+
+function ratioInfo(S){
+  var f=$F(S.fmt),t;
+  if(f.id==='spanduk'){t=SIZES[val(S,'size')]||'3:1';}
+  else{t=S.vals.ratio;if(f.ratios.indexOf(t)<0)t=f.ratios[0];}
+  var p=t.split(':'),w=+p[0],h=+p[1],r=w/h;
+  var orient=r>1.05?'land':(r<0.95?'port':'sq');
+  var native=orient==='land'?1.5:(orient==='port'?2/3:1);
+  var gpt=orient==='land'?'1536 x 1024':(orient==='port'?'1024 x 1536':'1024 x 1024');
+  return {text:t,w:w,h:h,r:r,orient:orient,gpt:gpt,crop:Math.abs(r/native-1)>0.12,rec:RECSIZE[t]||''};
+}
+function safeKind(S,ri){var f=$F(S.fmt);if(f.safe==='auto')return ri.text==='9:16'?'story':(ri.text==='4:5'?'feed':'');return f.safe;}
+
+function core(S){
+  var f=$F(S.fmt),ri=ratioInfo(S),prods=lines(S.vals.products),over=prods.length>8;
+  prods=prods.slice(0,8);
+  var items=[];
+  f.fields.forEach(function(fd){
+    var id=fid(fd);
+    if(!TXT[id])return;
+    var s=val(S,id);if(!s)return;
+    if(id==='rating'){items.push({id:id,label:TXT.rating,texts:[new Array(+s+1).join('★')+' ('+s+' dari 5)']});return;}
+    if(LISTY[id]){var ls=lines(s).slice(0,id==='menuItems'?12:3);items.push({id:id,label:TXT[id],texts:ls});return;}
+    items.push({id:id,label:TXT[id],texts:[s]});
+  });
+  var hier=[];
+  f.hier.forEach(function(id){
+    if(id==='products'){if(prods.length)hier.push(SHORT.products);return;}
+    for(var i=0;i<items.length;i++)if(items[i].id===id){hier.push(SHORT[id]);return;}
+  });
+  var hol=HOL[S.vals.holiday]||HOL.idulfitri;
+  return {f:f,ri:ri,prods:prods,over:over,items:items,hier:hier,hol:hol,biz:$B(BIZ,S.biz),sty:$B(STYLES,S.style),bg:$B(BG,S.bg),video:!!f.video,ucapan:f.id==='ucapan'};
+}
+
+function textLines(c,S){
+  var out=[];
+  c.items.forEach(function(it){it.texts.forEach(function(t){out.push('- '+it.label+': "'+t+'"');});});
+  if(c.prods.length&&!c.ucapan&&!c.video){out.push('- Label produk, pendek dan dekat produk masing-masing: '+c.prods.map(function(p){return '"'+p+'"';}).join(', '));}
+  return out;
+}
+
+function productVisual(c,S){
+  var n=c.prods.length,f=c.f,wide=c.ri.orient==='land'&&c.ri.r>=1.8,L=[];
+  if(c.ucapan){L.push('Tidak ada produk. Visual utama adalah dekorasi hari besar: '+c.hol.deco+'.');L.push('Jangan menggambar tokoh agama, wajah orang, atau tempat ibadah secara detail. Pakai ornamen dan simbol dekoratif saja.');return L;}
+  if(f.id==='testimoni'){L.push('Tidak perlu foto produk besar. Fokus pada kutipan, bintang rating, dan elemen dekoratif yang mendukung kesan tepercaya.');if(n)L.push('Produk boleh muncul kecil sebagai aksen: '+c.prods.join(', ')+'.');return L;}
+  if(f.id==='menu'){L.push('Daftar menu adalah isi utama. Tambahkan ilustrasi atau foto makanan kecil sebagai hiasan di tepi, tanpa menutupi teks.');return L;}
+  if(n===0){
+    if(f.id==='banner-toko')L.push('Tidak ada produk spesifik. Tampilkan suasana usaha: '+c.biz.cue+'. Fokus pada nama toko.');
+    else L.push('Tidak ada produk spesifik. Pakai visual umum yang sesuai jenis usaha: '+c.biz.cue+'.');
+    return L;
+  }
+  if(n===1){L.push('Satu produk sebagai pahlawan visual, ukuran besar dan paling tajam: '+c.prods[0]+'. '+cap(c.biz.cue)+'.');return L;}
+  if(n<=4){L.push('Tampilkan '+n+' produk dalam satu susunan seimbang, ukuran hampir sama, tanpa saling menutupi: '+c.prods.join(', ')+'. '+cap(c.biz.cue)+'.');return L;}
+  var rows=wide?1:2;
+  L.push('Tampilkan '+n+' produk dalam '+(rows===1?'satu baris rapi':'dua baris rapi')+', ukuran sama, jarak merata, setiap produk punya label pendek: '+c.prods.join(', ')+'. '+cap(c.biz.cue)+'.');
+  L.push('Satu produk boleh sedikit lebih besar sebagai titik fokus, sisanya berukuran seragam.');
+  return L;
+}
+
+function bgLine(c,S){
+  var b=c.bg.id,L;
+  if(c.ucapan&&b==='ai')b='tema';
+  if(b==='ai')return 'Latar: pilih yang paling cocok dengan jenis usaha dan gaya, tidak mengganggu teks.';
+  if(b==='putih')return 'Latar: putih bersih polos dengan bayangan lembut di bawah elemen. Tidak ada tekstur atau dekorasi di latar.';
+  if(b==='polos')return 'Latar: satu warna polos atau gradasi halus dari palet, tanpa objek tambahan.';
+  if(b==='studio')return 'Latar: permukaan meja studio dengan bayangan alami dan pencahayaan lembut dari samping, dinding belakang polos.';
+  if(b==='suasana')return 'Latar: suasana tempat usaha ('+c.biz.cue+') dibuat buram agar teks dan produk tetap menonjol.';
+  if(b==='pola')return 'Latar: pola halus berulang dengan kontras rendah, sesuai tema usaha, supaya teks tetap terbaca.';
+  if(b==='tema'){return c.ucapan?'Latar: dekorasi tema '+c.hol.l+' ('+c.hol.deco+') yang tertata rapi, dengan area bersih untuk teks.':'Latar: dekorasi sesuai momen promo, tertata rapi, dengan area bersih untuk teks.';}
+  if(b==='foto')return 'Latar: pakai foto latar yang saya lampirkan. Susun teks dan elemen di atasnya, tambahkan lapisan gelap atau terang tipis bila perlu agar teks terbaca.';
+  return '';
+}
+function densLine(S){
+  if(S.dens==='min')return 'Kepadatan: lega, banyak ruang kosong, elemen sedikit.';
+  if(S.dens==='ramai')return 'Kepadatan: ramai tapi tetap rapi, boleh ada ornamen dan elemen pendukung selama teks tidak tertutup.';
+  return 'Kepadatan: seimbang, ada ruang napas di sekitar teks.';
+}
+function colorText(c,S){
+  var col=$B(COLORS,S.color);
+  if(c.ucapan&&col.id==='ai')return c.hol.pal;
+  if(col.id==='ai')return 'palet 2 sampai 3 warna yang serasi dengan jenis usaha dan gaya';
+  if(col.id==='logo')return 'diambil dari warna logo yang saya lampirkan, ditambah satu warna netral';
+  if(col.id==='custom')return S.colorCustom||'palet 2 sampai 3 warna yang serasi';
+  return 'palet '+col.l.toLowerCase()+' dengan kode kira-kira '+col.c.join(', ');
+}
+function colorLine(c,S){return 'Warna: '+colorText(c,S)+'.';}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+function logoLines(S,tool){
+  if(!S.logo||!S.logo.has)return [];
+  var pos=S.logo.pos,size=S.logo.size;
+  if(S.logo.mode==='space')return ['Logo: sisakan area kosong di '+pos+', ukuran '+size+'. Jangan menggambar logo atau teks apa pun di area itu. Logo asli akan saya tempel sendiri.'];
+  var ref=tool==='flow'?'gambar logo yang saya tambahkan sebagai ingredient':'gambar logo yang saya lampirkan';
+  return ['Logo: letakkan '+ref+' di '+pos+', ukuran '+size+'. Jangan mengubah bentuk, huruf, atau warna logo. Latar logo sudah transparan. Jika tidak bisa persis, lebih baik sisakan ruang kosong.'];
+}
+function extraLines(c,S){
+  var L=[];
+  if(S.refPhoto&&!c.ucapan)L.push('Foto produk terlampir adalah acuan. Pertahankan bentuk, warna, dan desain kemasan produk, jangan diganti.');
+  if(c.f.qr&&S.qr)L.push('Sisakan kotak kosong persegi (sekitar 15% lebar) di pojok kanan bawah untuk QR code. Jangan menggambar QR palsu.');
+  return L;
+}
+function safeLine(c,S){
+  var k=safeKind(S,c.ri);
+  if(k==='feed')return 'Area aman: taruh teks dan elemen penting di bagian tengah berrasio 3:4. Tepi kiri dan kanan sekitar 6% hanya latar, supaya tidak terpotong di tampilan profil Instagram.';
+  if(k==='story')return 'Area aman: kosongkan sekitar 13% tinggi di bagian atas dan bawah dari teks dan logo, karena tertutup tampilan Story.';
+  return '';
+}
+function cropLine(c,tool){
+  var r=c.ri;if(tool==='gpt'){
+    if(!r.crop)return 'ukuran bawaan ChatGPT '+r.gpt+' sudah cukup dekat dengan rasio ini.';
+    var band=r.orient==='land'?'pita tengah':'bagian tengah';
+    return 'ukuran bawaan ChatGPT '+r.gpt+'. Susun semua isi penting di '+band+' berrasio '+r.text+', sisanya hanya sambungan latar tanpa teks, supaya mudah dipotong ke rasio itu.';
+  }
+  return 'pilih rasio terdekat di kotak prompt Flow. Bila rasio persis tidak ada, susun isi di bagian tengah dan potong sisanya setelah jadi.';
+}
+function printLine(c){
+  if(!c.f.print)return '';
+  return 'Catatan cetak: ini hanya desain awal. Beri ruang aman minimal 5% dari tepi dan sisakan area bawah yang agak kosong bila dipasang di kaset X-banner.';
+}
+
+function buildGPT(S){
+  var c=core(S),f=c.f,P=[],who=val(S,'outlet')||'usaha saya';
+  P.push('Buat satu gambar '+f.use+(c.ucapan?'':' untuk '+who)+'. Hasilkan satu gambar final yang siap dipakai.');
+  P.push('');
+  P.push('UKURAN');
+  P.push('- Rasio '+c.ri.text+': '+cropLine(c,'gpt'));
+  var sl=safeLine(c,S);if(sl)P.push('- '+sl);
+  P.push('');
+  P.push('ISI TEKS');
+  if(S.noText){P.push('- Jangan menulis teks apa pun di gambar. Sisakan area kosong yang jelas untuk teks (judul di bagian atas, info di bagian bawah) karena teks akan saya tambah sendiri.');}
+  else{
+    P.push('- Tulis teks berikut persis seperti ini, ejaan dan angka tidak boleh diubah, masing-masing hanya sekali:');
+    textLines(c,S).forEach(function(x){P.push(x);});
+    if(c.hier.length)P.push('- Urutan ukuran teks dari terbesar ke terkecil: '+c.hier.join(', ')+'.');
+    P.push('- Tulis teks tajam dan mudah dibaca, tanpa teks lain, tanpa watermark, tanpa huruf acak.');
+  }
+  P.push('');
+  P.push('VISUAL');
+  productVisual(c,S).forEach(function(x){P.push('- '+x);});
+  P.push('- '+bgLine(c,S));
+  logoLines(S,'gpt').forEach(function(x){P.push('- '+x);});
+  extraLines(c,S).forEach(function(x){P.push('- '+x);});
+  P.push('');
+  P.push('KOMPOSISI');
+  P.push('- '+densLine(S));
+  P.push('- Satu titik fokus yang jelas, ada jarak lega antara teks dan tepi gambar.');
+  var pl=printLine(c);if(pl)P.push('- '+pl);
+  P.push('');
+  P.push('GAYA DAN WARNA');
+  P.push('- Gaya: '+c.sty.l.toLowerCase()+', '+c.sty.d+'.');
+  P.push('- '+colorLine(c,S));
+  P.push('');
+  P.push('ATURAN KUALITAS');
+  P.push('- Kontras teks tinggi terhadap latar, huruf bersih tanpa bentuk aneh.');
+  P.push('- Jangan menambah klaim, harga, atau nomor kontak yang tidak saya tulis.');
+  P.push('- Jangan ada wajah orang yang detail, logo merek lain, atau tulisan yang tidak diminta.');
+  P.push('- Hasilkan satu gambar final tanpa penjelasan panjang.');
+  return P.join('\n');
+}
+
+function buildFlowImage(S){
+  var c=core(S),f=c.f,P=[],who=val(S,'outlet')||'usaha saya';
+  P.push('Gambar '+f.use+(c.ucapan?'':' untuk '+who)+', rasio '+c.ri.text+'.');
+  P.push('Rasio: '+cropLine(c,'flow'));
+  var sl=safeLine(c,S);if(sl)P.push(sl);
+  P.push('');
+  P.push('Adegan dan visual:');
+  productVisual(c,S).forEach(function(x){P.push('- '+x);});
+  P.push('- '+bgLine(c,S));
+  P.push('- '+densLine(S));
+  logoLines(S,'flow').forEach(function(x){P.push('- '+x);});
+  extraLines(c,S).forEach(function(x){P.push('- '+x);});
+  P.push('');
+  P.push('Gaya dan warna: '+c.sty.l.toLowerCase()+', '+c.sty.d+'. Warna: '+colorText(c,S)+'.');
+  P.push('');
+  if(S.noText){P.push('Teks: jangan menulis teks apa pun di gambar. Sisakan area kosong yang jelas untuk judul di atas dan info di bawah, teks akan ditambah sendiri.');}
+  else{
+    P.push('Teks yang harus muncul persis seperti tertulis (ejaan dan angka tidak boleh diubah, masing-masing satu kali):');
+    textLines(c,S).forEach(function(x){P.push(x);});
+    if(c.hier.length)P.push('Urutan ukuran teks dari terbesar ke terkecil: '+c.hier.join(', ')+'. Huruf tajam, kontras tinggi, tanpa teks lain.');
+  }
+  var pl=printLine(c);if(pl){P.push('');P.push(pl);}
+  P.push('');
+  P.push('Hindari: watermark, huruf acak, klaim atau nomor yang tidak saya tulis, wajah orang yang detail, logo merek lain.');
+  return P.join('\n');
+}
+
+function buildFlowVideo(S){
+  var c=core(S),P=[],who=val(S,'outlet')||'usaha saya',mo=val(S,'motion')||FIELDS.motion.opts[0];
+  P.push('Video promosi pendek 8 detik untuk '+who+', rasio '+c.ri.text+'. Satu adegan utuh, tanpa potongan cepat.');
+  P.push('');
+  P.push('Subjek: '+(c.prods.length?c.prods.join(', '):'produk khas usaha')+'. '+cap(c.biz.cue)+'.');
+  P.push('Aksi: '+mo+'.');
+  P.push('Lokasi: '+(c.bg.id==='putih'?'latar putih bersih':(c.bg.id==='studio'?'meja studio dengan bayangan lembut':(c.bg.id==='ai'?'tempat yang cocok dengan jenis usaha':'suasana usaha dengan latar buram')))+'.');
+  P.push('Kamera: gerakan pelan dan halus (dolly masuk atau geser sedikit), fokus tajam pada subjek, kedalaman ruang tipis.');
+  P.push('Cahaya dan warna: pencahayaan lembut dan hangat. Warna: '+colorText(c,S)+'.');
+  P.push('Suasana: '+c.sty.m+'.');
+  P.push('Suara: musik latar ringan dan suara alami adegan, tanpa narasi.');
+  var h=val(S,'headline');
+  P.push('Teks: jangan menaruh teks di dalam video. '+(h?'Pesan akhir "'+h+'" saya tambahkan sendiri di CapCut atau Canva.':'Teks saya tambahkan sendiri setelah video jadi.'));
+  if(S.refPhoto)P.push('Gunakan foto produk yang saya tambahkan sebagai ingredient. Pertahankan bentuk dan kemasan produk.');
+  P.push('Hindari: wajah orang yang detail, logo merek lain, teks acak, perubahan bentuk produk.');
+  return P.join('\n');
+}
+
+function buildPrompt(S){
+  if(S.target==='flow')return $F(S.fmt).video?buildFlowVideo(S):buildFlowImage(S);
+  return buildGPT(S);
+}
+
+function buildExtraText(S){
+  var c=core(S),L=[];
+  if(c.video){var h=val(S,'headline');if(h)L.push(h);var o=val(S,'outlet');if(o)L.push(o);return L.join('\n');}
+  c.items.forEach(function(it){it.texts.forEach(function(t){L.push(it.label+': '+t);});});
+  if(c.prods.length)c.prods.forEach(function(p){L.push('Produk: '+p);});
+  return L.join('\n');
+}
+
+function buildHeadPrompt(S){
+  var c=core(S),o=val(S,'outlet')||'usaha saya',f=c.f;
+  var occ=c.ucapan?'ucapan '+c.hol.l:f.l.toLowerCase();
+  var P=['Kamu penulis iklan untuk UMKM Indonesia. Buat 5 pilihan judul untuk '+occ+' usaha "'+o+'" ('+c.biz.l.toLowerCase()+').'];
+  if(c.prods.length)P.push('Produk: '+c.prods.join(', ')+'.');
+  if(val(S,'discount'))P.push('Promo: '+val(S,'discount')+'.');
+  P.push('Aturan: maksimal 6 kata per judul, bahasa Indonesia santai, tanpa klaim berlebihan seperti terbaik atau nomor satu, tanpa tanda seru berderet.');
+  P.push('Setelah itu beri satu kalimat pendek ajakan bertindak untuk tiap judul.');
+  return P.join('\n');
+}
+
+function buildNotes(S){
+  var c=core(S),N=[],f=c.f;
+  if(c.over)N.push({w:1,t:'Produk lebih dari 8, hanya 8 pertama yang dipakai. Lebih dari itu teks jadi kecil dan sulit dibaca.'});
+  if(!c.ucapan&&!val(S,'outlet'))N.push({w:1,t:'Nama usaha belum diisi.'});
+  if(f.id==='poster-diskon'&&!val(S,'discount'))N.push({w:1,t:'Angka diskon belum diisi, padahal ini bagian utama poster.'});
+  if(c.ucapan&&!val(S,'greeting'))N.push({w:1,t:'Kalimat ucapan belum diisi.'});
+  if(f.id==='banner-web'){var pf=val(S,'platform');N.push({t:'Ukuran banner tiap marketplace bisa berbeda dan berubah. Cek panduan resmi '+(pf&&pf!=='Lainnya'?pf:'platform')+' sebelum unggah, lalu potong sesuai ukurannya. Lencana dan tombol platform bisa menutup pojok, jadi jangan taruh teks penting di tepi.'});}
+  if(f.print)N.push({t:'Untuk cetak, hasil AI umumnya hanya sekitar 1500 px sehingga kurang tajam di ukuran besar. Pakai sebagai desain awal, atau susun ulang di Canva lalu cetak dengan margin aman dan mode warna sesuai percetakan. Tanya percetakan soal bleed.'});
+  if(S.noText&&!c.video)N.push({t:'Mode tanpa teks aktif. Teks disiapkan di kotak "Teks untuk ditambahkan sendiri".'});
+  if(S.logo&&S.logo.has&&S.logo.mode==='attach'&&!c.video)N.push({w:1,t:'AI sering mengubah huruf atau bentuk logo. Periksa hasilnya. Bila berubah, pakai mode sisakan ruang kosong.'});
+  if(c.video&&S.target==='flow')N.push({t:'Teks di dalam video sering salah, jadi prompt meminta video tanpa teks. Tambahkan teks di CapCut atau Canva.'});
+  var k=safeKind(S,c.ri);if(k==='feed')N.push({t:'Ukuran unggah Instagram yang disarankan '+(c.ri.rec||'')+'. Prompt sudah meminta elemen penting berada di tengah.'});
+  if(k==='story')N.push({t:'Ukuran Story '+(c.ri.rec||'')+'. Prompt sudah meminta atas dan bawah bebas teks.'});
+  return N;
+}
+//#PURE-END
+
+/* ---------- UI ---------- */
+var KEY='prompt-umkm-v3';
+var EX={outlet:'Senja Kopi',tagline:'Ngopi santai, harga bersahabat',products:'Kopi Susu Gula Aren\nCaramel Latte\nMatcha Cloud',headline:'Promo Gajian',discount:'Diskon 25%',price:'Mulai 15rb',priceOld:'20rb',period:'Sampai 20 Desember',cta:'Pesan via WhatsApp',contact:'0812-3456-7890',holiday:'idulfitri',greeting:HOL.idulfitri.g,platform:'Shopee',rating:'5',size:'Spanduk 3 x 1 m',motion:FIELDS.motion.opts[0]};
+var S={target:'gpt',fmt:'poster-promo',vals:{},style:'elegan',color:'ai',colorCustom:'',bg:'ai',dens:'seimbang',biz:'kopi',noText:false,qr:false,refPhoto:false,greetEdited:false,logo:{has:false,mode:'attach',pos:LOGO_POS[1],size:LOGO_SIZE[1]},example:true};
+var logoSt={img:null,tol:45,inter:false,pick:null,orig:null,out:null};
+
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+var tt;function toast(m){var t=el('toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(function(){t.className='';},2600);}
+
+function save(){try{var o=JSON.parse(JSON.stringify(S));o.logo.has=false;localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in o)S[k]=o[k];S.logo=S.logo||{};S.logo.has=false;if(!S.logo.mode)S.logo.mode='attach';if(!S.logo.pos)S.logo.pos=LOGO_POS[1];if(!S.logo.size)S.logo.size=LOGO_SIZE[1];return;}}catch(e){}
+  for(var k2 in EX)S.vals[k2]=EX[k2];S.example=true;}
+
+function chips(box,arr,cur,on,label){
+  box.innerHTML='';
+  arr.forEach(function(o){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed',String(o.id===cur));
+    b.innerHTML=label?label(o):esc(o.l);b.onclick=function(){on(o.id);};box.appendChild(b);
+  });
+}
+
+function mountFormats(){
+  var box=el('fmts');box.innerHTML='';
+  FORMATS.forEach(function(f){
+    if(f.flowOnly&&S.target!=='flow')return;
+    var b=document.createElement('button');b.type='button';b.className='fmt';b.setAttribute('aria-pressed',String(f.id===S.fmt));
+    b.innerHTML='<b>'+esc(f.l)+'</b><span>'+esc(f.sub)+'</span>';
+    b.onclick=function(){S.fmt=f.id;mountFormats();mountFields();update();};box.appendChild(b);
+  });
+}
+
+function bindVal(node,id){
+  var h=function(){S.vals[id]=node.value;if(id==='greeting')S.greetEdited=true;S.example=false;update();};
+  node.addEventListener('input',h);node.addEventListener('change',h);
+}
+function mountFields(){
+  var f=$F(S.fmt),box=el('fields');box.innerHTML='';
+  var ratios=f.ratios;
+  f.fields.forEach(function(fd){
+    var d=fieldDef(fd),w=document.createElement('div');w.className='fld';
+    var lab=esc(d.l)+(d.req?'':' <span class="opt">(opsional)</span>');
+    if(d.id==='products'&&f.productHint)d.hint=f.productHint;
+    if(d.t==='holiday'){
+      w.innerHTML='<label for="f_holiday">Hari besar</label><select id="f_holiday">'+Object.keys(HOL).map(function(k){return '<option value="'+k+'">'+esc(HOL[k].l)+'</option>';}).join('')+'</select>';
+      box.appendChild(w);var sel=w.querySelector('select');sel.value=S.vals.holiday||'idulfitri';
+      sel.onchange=function(){S.vals.holiday=sel.value;if(!S.greetEdited||!val(S,'greeting')){S.vals.greeting=HOL[sel.value].g;var g=el('f_greeting');if(g)g.value=S.vals.greeting;S.greetEdited=false;}S.example=false;update();};
+      return;
+    }
+    if(d.t==='sel'||d.t==='size'){
+      var opts=d.t==='size'?Object.keys(SIZES):d.opts;
+      w.innerHTML='<label for="f_'+d.id+'">'+esc(d.l)+'</label><select id="f_'+d.id+'">'+opts.map(function(o){return '<option>'+esc(o)+'</option>';}).join('')+'</select>';
+      box.appendChild(w);var s2=w.querySelector('select');s2.value=S.vals[d.id]||opts[0];S.vals[d.id]=s2.value;bindVal(s2,d.id);return;
+    }
+    var inner;
+    if(d.t==='area')inner='<textarea id="f_'+d.id+'" placeholder="'+esc(d.ph||'')+'"></textarea>';
+    else inner='<input type="text" id="f_'+d.id+'" placeholder="'+esc(d.ph||'')+'"'+(d.list?' list="dl_'+d.id+'"':'')+'>';
+    if(d.list)inner+='<datalist id="dl_'+d.id+'">'+d.list.map(function(o){return '<option value="'+esc(o)+'">';}).join('')+'</datalist>';
+    w.innerHTML='<label for="f_'+d.id+'">'+lab+'</label>'+inner+(d.hint?'<span class="hint">'+esc(d.hint)+'</span>':'');
+    box.appendChild(w);var n=w.querySelector('input,textarea');n.value=S.vals[d.id]||'';bindVal(n,d.id);
+  });
+  if(ratios.length>1){
+    var w2=document.createElement('div');w2.className='fld';
+    w2.innerHTML='<label for="f_ratio">Rasio gambar</label><select id="f_ratio">'+ratios.map(function(r){return '<option>'+r+'</option>';}).join('')+'</select>';
+    box.appendChild(w2);var rs=w2.querySelector('select');rs.value=ratios.indexOf(S.vals.ratio)>=0?S.vals.ratio:ratios[0];S.vals.ratio=rs.value;
+    rs.onchange=function(){S.vals.ratio=rs.value;update();};
+  }
+  var ex=document.createElement('div');ex.className='sub';
+  var h='<label class="chk"><input type="checkbox" id="noText"><span>Tanpa teks di gambar<small>Disarankan untuk cetak. Teks ditambah sendiri di Canva agar ejaan pasti benar.</small></span></label>';
+  if(f.qr)h+='<label class="chk"><input type="checkbox" id="qr"><span>Sisakan kotak kosong untuk QR code<small>Bukan QR sungguhan. Tempel QR asli di Canva.</small></span></label>';
+  ex.innerHTML=h;box.appendChild(ex);
+  var nt=el('noText');nt.checked=!!S.noText;nt.onchange=function(){S.noText=nt.checked;update();};
+  if(f.qr){var q=el('qr');q.checked=!!S.qr;q.onchange=function(){S.qr=q.checked;update();};}
+  if(f.video){nt.parentNode.parentNode.hidden=true;}
+}
+
+function mountStyle(){
+  chips(el('bgs'),BG,S.bg,function(id){S.bg=id;mountStyle();update();});
+  el('bgHint').textContent=$B(BG,S.bg).d;
+  chips(el('dens'),DENS,S.dens,function(id){S.dens=id;mountStyle();update();});
+  var bz=el('biz');if(!bz.options.length){BIZ.forEach(function(b){var o=document.createElement('option');o.value=b.id;o.textContent=b.l;bz.appendChild(o);});}
+  bz.value=S.biz;
+  chips(el('styles'),STYLES,S.style,function(id){S.style=id;mountStyle();update();});
+  var cols=COLORS.filter(function(c){return !c.needLogo||S.logo.has;});
+  if(!$B(cols,S.color)||$B(cols,S.color).id!==S.color)S.color='ai';
+  chips(el('cols'),cols,S.color,function(id){S.color=id;mountStyle();update();},function(o){
+    var sw=o.c.length?'<span class="sw"><i>'+o.c.map(function(x){return '<s style="background:'+x+'"></s>';}).join('')+'</i>'+esc(o.l)+'</span>':esc(o.l);return sw;});
+  el('colCustomWrap').hidden=S.color!=='custom';
+  el('colCustom').value=S.colorCustom||'';
+}
+
+/* ---------- logo ---------- */
+function dist(p,i,b){var dr=p[i]-b[0],dg=p[i+1]-b[1],db=p[i+2]-b[2];return Math.sqrt(dr*dr+dg*dg+db*db);}
+function processLogo(){
+  var im=logoSt.img;if(!im)return;
+  var sc=Math.min(1,700/Math.max(im.naturalWidth,im.naturalHeight));
+  var w=Math.max(1,Math.round(im.naturalWidth*sc)),h=Math.max(1,Math.round(im.naturalHeight*sc));
+  var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+  logoSt.orig=c.toDataURL('image/png');
+  var d=x.getImageData(0,0,w,h),p=d.data,tol=logoSt.tol,N=w*h;
+  var cs=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]],t=0,ar=0,ag=0,ab=0,al=0;
+  cs.forEach(function(q){var i=(q[1]*w+q[0])*4;ar+=p[i];ag+=p[i+1];ab+=p[i+2];al+=p[i+3];t++;});
+  var bg=logoSt.pick||[ar/t,ag/t,ab/t];
+  var already=!logoSt.pick&&al/t<20;
+  var rem=new Uint8Array(N);
+  if(!already){
+    if(logoSt.inter){for(var k=0;k<N;k++){if(dist(p,k*4,bg)<=tol)rem[k]=1;}}
+    else{
+      var st=new Int32Array(N),sp=0;
+      var push=function(k){if(!rem[k]&&dist(p,k*4,bg)<=tol){rem[k]=1;st[sp++]=k;}};
+      for(var i=0;i<w;i++){push(i);push((h-1)*w+i);}
+      for(var j=0;j<h;j++){push(j*w);push(j*w+w-1);}
+      while(sp>0){var k2=st[--sp],cx=k2%w,cy=(k2-cx)/w;
+        if(cx>0)push(k2-1);if(cx<w-1)push(k2+1);if(cy>0)push(k2-w);if(cy<h-1)push(k2+w);}
+    }
+    for(var m=0;m<N;m++){
+      var i4=m*4;
+      if(rem[m]){p[i4+3]=0;continue;}
+      var cx2=m%w,cy2=(m-cx2)/w;
+      var nb=(cx2>0&&rem[m-1])||(cx2<w-1&&rem[m+1])||(cy2>0&&rem[m-w])||(cy2<h-1&&rem[m+w]);
+      if(nb){var dd=dist(p,i4,bg),a=Math.max(0,Math.min(1,(dd-tol*0.5)/(tol*0.9)));p[i4+3]=Math.round(p[i4+3]*a);}
+    }
+  }
+  x.putImageData(d,0,0);
+  var x0=w,y0=h,x1=-1,y1=-1;
+  for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++){if(p[(yy*w+xx)*4+3]>12){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy;}}
+  if(x1<0){x0=0;y0=0;x1=w-1;y1=h-1;}
+  var o=document.createElement('canvas');o.width=x1-x0+1;o.height=y1-y0+1;
+  o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+  logoSt.out=o;
+  el('logoOrig').src=logoSt.orig;el('logoRes').src=o.toDataURL('image/png');
+  el('logoMsg').textContent=already?'Logo ini sudah transparan, tidak ada latar yang dihapus.':'Kalau masih ada sisa latar, geser kekuatan hapus latar atau klik warna latar di gambar asli.';
+}
+var ptm;
+function loadLogo(file){
+  if(!file)return;
+  var rd=new FileReader();
+  rd.onload=function(){var im=new Image();im.onload=function(){logoSt.img=im;logoSt.pick=null;S.logo.has=true;el('logoPanel').hidden=false;processLogo();mountLogoOpts();mountStyle();update();};im.onerror=function(){toast('File gambar tidak bisa dibaca.');};im.src=rd.result;};
+  rd.readAsDataURL(file);
+}
+function mountLogoOpts(){
+  chips(el('logoMode'),[{id:'attach',l:'Minta AI menaruhnya'},{id:'space',l:'Sisakan ruang, saya tempel sendiri'}],S.logo.mode,function(id){S.logo.mode=id;mountLogoOpts();update();});
+  el('logoModeHint').textContent=S.logo.mode==='attach'?'Lampirkan file logo di chat. Praktis, tapi AI kadang mengubah huruf logo.':'Paling akurat. Tempel logo asli di Canva setelah gambar jadi.';
+  var ps=el('logoPos'),zs=el('logoSize');
+  if(!ps.options.length){LOGO_POS.forEach(function(o){var e=document.createElement('option');e.textContent=o;ps.appendChild(e);});LOGO_SIZE.forEach(function(o){var e=document.createElement('option');e.textContent=o;zs.appendChild(e);});}
+  ps.value=S.logo.pos;zs.value=S.logo.size;
+}
+function copyLogo(){
+  if(!logoSt.out){return;}
+  try{
+    var item=new ClipboardItem({'image/png':new Promise(function(res){logoSt.out.toBlob(res,'image/png');})});
+    navigator.clipboard.write([item]).then(function(){toast('Logo PNG tersalin. Tempel di chat (Ctrl+V).');},function(){toast('Gagal menyalin. Tekan lama atau klik kanan gambar hasil untuk menyimpan.');});
+  }catch(e){toast('Browser ini belum bisa menyalin gambar. Tekan lama atau klik kanan gambar hasil untuk menyimpan.');}
+}
+
+/* ---------- output ---------- */
+function openInfo(){
+  var needAttach=(S.logo.has&&S.logo.mode==='attach')||S.bg==='foto'||S.refPhoto;
+  if(S.target==='flow'){return {href:'https://labs.google/flow',label:'Buka Google Flow',attach:needAttach};}
+  var q='https://chatgpt.com/?q='+encodeURIComponent(buildPrompt(S));
+  return needAttach||q.length>7000?{href:'https://chatgpt.com/',label:'Buka ChatGPT',attach:needAttach,long:q.length>7000}:{href:q,label:'Buka ChatGPT dengan prompt',attach:false,prefill:true};
+}
+function update(){
+  var c=core(S),pr=buildPrompt(S);
+  el('prompt').textContent=pr;
+  el('exTag').hidden=!S.example;
+  var ri=c.ri,m=[];
+  m.push(S.target==='flow'?'Google Flow':'ChatGPT');m.push('Rasio '+ri.text);
+  if(ri.rec&&!c.video)m.push('Unggah '+ri.rec);
+  if(S.target==='gpt')m.push('Dibuat '+ri.gpt);
+  el('meta').innerHTML=m.map(function(x){return '<span class="tag">'+esc(x)+'</span>';}).join('');
+  var oi=openInfo(),a=el('btnOpen');a.href=oi.href;a.textContent=oi.label;
+  var steps=[];
+  if(S.target==='flow'){
+    steps.push('Buka Google Flow, masuk, lalu buat atau buka proyek.');
+    steps.push(c.video?'Di kotak prompt klik nama model, pilih Video, lalu atur rasio '+ri.text+'.':'Di kotak prompt klik nama model, pilih Image (bawaan Nano Banana Pro), lalu atur rasio terdekat dengan '+ri.text+'.');
+    if(oi.attach)steps.push('Seret logo atau foto ke kotak prompt sebagai ingredient. Foto dengan latar polos memberi hasil lebih bersih.');
+    steps.push('Tempel prompt, klik Generate. Bila kurang pas, ubah satu hal lalu coba lagi.');
+  }else{
+    if(oi.attach){steps.push('Buka ChatGPT, lampirkan logo atau foto lebih dulu.');steps.push('Tempel prompt lalu kirim.');}
+    else if(oi.prefill){steps.push('Klik Buka ChatGPT dengan prompt. Prompt terisi di kotak chat, periksa lalu kirim. Bila tidak terisi, salin dan tempel manual.');}
+    else{steps.push('Buka ChatGPT, tempel prompt lalu kirim.');}
+    steps.push('Bila gambar belum sesuai, minta revisi satu hal saja per pesan, mis. "ubah judul jadi lebih besar".');
+  }
+  el('how').innerHTML=steps.map(function(x){return '<li>'+esc(x)+'</li>';}).join('');
+  el('notes').innerHTML=buildNotes(S).map(function(n){return '<div class="note'+(n.w?' w':'')+'" style="margin-bottom:8px">'+esc(n.t)+'</div>';}).join('');
+  var ex=buildExtraText(S),show=(S.noText&&!c.video)||c.video;
+  el('dxText').hidden=!show;el('extraText').textContent=ex;
+  el('headPrompt').textContent=buildHeadPrompt(S);
+  save();
+}
+
+function copyText(txt,msg){
+  var done=function(){toast(msg||'Tersalin.');};
+  var fb=function(){try{var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);ok?done():toast('Tidak bisa menyalin otomatis. Blok teks lalu salin manual.');}catch(e){toast('Tidak bisa menyalin otomatis. Blok teks lalu salin manual.');}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb);}else fb();}catch(e){fb();}
+}
+
+function setTarget(t){
+  S.target=t;
+  if(t!=='flow'&&$F(S.fmt).flowOnly)S.fmt='poster-promo';
+  el('tgGpt').setAttribute('aria-pressed',String(t==='gpt'));el('tgFlow').setAttribute('aria-pressed',String(t==='flow'));
+  mountFormats();mountFields();update();
+}
+
+function init(){
+  load();
+  if(S.target!=='gpt'&&S.target!=='flow')S.target='gpt';
+  if(S.target!=='flow'&&$F(S.fmt).flowOnly)S.fmt='poster-promo';
+  el('tgGpt').onclick=function(){setTarget('gpt');};el('tgFlow').onclick=function(){setTarget('flow');};
+  el('tgGpt').setAttribute('aria-pressed',String(S.target==='gpt'));el('tgFlow').setAttribute('aria-pressed',String(S.target==='flow'));
+  el('biz').onchange=function(){S.biz=el('biz').value;update();};
+  el('colCustom').oninput=function(){S.colorCustom=el('colCustom').value;update();};
+  el('refPhoto').checked=!!S.refPhoto;el('refPhoto').onchange=function(){S.refPhoto=el('refPhoto').checked;update();};
+  el('logoFile').onchange=function(){loadLogo(this.files&&this.files[0]);};
+  el('tol').oninput=function(){logoSt.tol=+this.value;el('tolV').textContent=this.value;clearTimeout(ptm);ptm=setTimeout(processLogo,60);};
+  el('inter').onchange=function(){logoSt.inter=this.checked;processLogo();};
+  el('logoOrig').onclick=function(ev){
+    var im=this,cv=document.createElement('canvas'),nw=im.naturalWidth,nh=im.naturalHeight;cv.width=nw;cv.height=nh;
+    var cx=cv.getContext('2d',{willReadFrequently:true});cx.drawImage(im,0,0);
+    var r=im.getBoundingClientRect(),x=Math.max(0,Math.min(nw-1,Math.floor((ev.clientX-r.left)/r.width*nw))),y=Math.max(0,Math.min(nh-1,Math.floor((ev.clientY-r.top)/r.height*nh)));
+    var px=cx.getImageData(x,y,1,1).data;logoSt.pick=[px[0],px[1],px[2]];processLogo();
+  };
+  el('logoCopy').onclick=copyLogo;
+  el('logoDel').onclick=function(){logoSt.img=null;logoSt.out=null;logoSt.pick=null;S.logo.has=false;el('logoPanel').hidden=true;el('logoFile').value='';mountStyle();update();};
+  el('logoPos').onchange=function(){S.logo.pos=this.value;update();};
+  el('logoSize').onchange=function(){S.logo.size=this.value;update();};
+  el('btnCopy').onclick=function(){copyText(buildPrompt(S),'Prompt tersalin.');};
+  el('copyExtra').onclick=function(){copyText(buildExtraText(S),'Teks tersalin.');};
+  el('copyHead').onclick=function(){copyText(buildHeadPrompt(S),'Tersalin.');};
+  el('btnClear').onclick=function(){var keep={ratio:S.vals.ratio,holiday:S.vals.holiday,platform:S.vals.platform,rating:S.vals.rating,size:S.vals.size,motion:S.vals.motion};S.vals=keep;S.greetEdited=false;S.example=false;mountFields();update();toast('Isi dikosongkan.');};
+  mountFormats();mountFields();mountStyle();mountLogoOpts();update();
+}
+init();
+</script>
+</body>
+</html>
