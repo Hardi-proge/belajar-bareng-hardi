@@ -78,6 +78,46 @@ footer{margin-top:80px;padding:56px 0 40px;border-top:1px solid var(--line)}.fr{
 .md{position:fixed;inset:0;background:#000a;z-index:60;display:none;place-items:center;padding:20px}.md.on{display:grid}.mb{background:var(--card);border-radius:15px;padding:30px;max-width:420px;width:100%;animation:fi .3s}.mb h3{font-size:24px;color:var(--navy);margin-bottom:14px}.mb input,.mb select{width:100%;height:44px;border:1px solid #8d8a8a;border-radius:10px;padding:0 12px;margin-bottom:14px;font:400 15px Poppins;background:transparent;color:var(--ink)}
 #toast{position:fixed;top:92px;right:16px;z-index:80;background:var(--navy);color:#fff;padding:14px 18px;border-radius:10px;font:400 14px Poppins;transform:translateX(130%);opacity:0;transition:.4s}body.dark #toast{color:#202333}#toast.on{transform:none;opacity:1}
 .rvl{opacity:0;transform:translateY(22px);transition:.7s}.rvl.in{opacity:1;transform:none}
+/* ===== ANIMASI TAMBAHAN ===== */
+:root{--ease:cubic-bezier(.22,.9,.28,1)}
+html{scroll-behavior:smooth}
+#sp{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,#c8b273,#f1e3a6,#365370);transform:scaleX(0);transform-origin:0 50%;z-index:90;pointer-events:none}
+header{transition:box-shadow .4s}header.sc{box-shadow:0 6px 24px #0000001f}.hr{transition:height .35s var(--ease)}header.sc .hr{height:66px}
+.brand img{transition:transform .6s var(--ease)}.brand:hover img{transform:rotate(-8deg) scale(1.1)}
+.view.on{animation:pg .7s var(--ease) both}@keyframes pg{from{opacity:0;transform:translateY(26px) scale(.99);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.hero .ph>img{animation:kb 18s ease-in-out infinite alternate;transform-origin:60% 40%}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero .t h1{animation:up 1s .15s var(--ease) both;letter-spacing:.02em;text-shadow:0 4px 24px #0006}.hero .t p{animation:up 1s .45s var(--ease) both;text-shadow:0 3px 16px #0006}
+@keyframes up{from{opacity:0;transform:translateY(34px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.hero .t::after{content:"";width:0;height:2px;margin:10px auto 0;background:linear-gradient(90deg,transparent,#e8d79b,transparent);animation:ln 1.2s .9s var(--ease) forwards}@keyframes ln{to{width:180px}}
+.hero .ar{transition:.3s;backdrop-filter:blur(4px);cursor:pointer}.hero .ar:hover{background:#ffffff33;transform:scale(1.18)}.hero .ar:active{transform:scale(.9)}
+.dust{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}.dust i{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(#f6e7a8,#c8b273aa 60%,transparent 70%);opacity:0;animation:fl linear infinite}
+@keyframes fl{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:.9}100%{transform:translate(var(--dx),-540px) scale(1.2);opacity:0}}
+.sec-t h2::after{width:0;transition:width 1s .3s var(--ease)}.sec-t.in h2::after{width:80px}
+.rvl{opacity:0;transform:translateY(34px) scale(.985);filter:blur(4px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:var(--d,0s)}
+.rvl.in{opacity:1;transform:none;filter:none}
+.sv{position:relative;overflow:hidden}.sv::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff88 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s var(--ease);pointer-events:none}.sv:hover::before{transform:translateX(120%)}
+.sv i{transition:transform .5s var(--ease),box-shadow .4s}.sv:hover i,.sv.on i{transform:scale(1.1) rotate(-6deg);box-shadow:0 10px 24px #c8b27388}.sv:hover svg{animation:wig .7s}
+@keyframes wig{30%{transform:rotate(-10deg)}60%{transform:rotate(8deg)}}
+#svcInfo.pop{animation:pop .5s var(--ease)}@keyframes pop{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+.pc:hover{box-shadow:0 22px 36px #00000038}
+.pc .ph,.pc>img{transition:transform 1s var(--ease)}.pc:hover .ph,.pc:hover>img{transform:scale(1.12)}
+.pc span{transition:background .4s,letter-spacing .4s}.pc:hover span{background:#0005;letter-spacing:.06em}
+.big .ph,.big>img{transition:transform 1s var(--ease)}.big:hover .ph,.big:hover>img{transform:scale(1.06)}.big .cap{transition:transform .5s var(--ease)}.big:hover .cap{transform:translateY(-6px)}
+.next{animation:nx 1.6s ease-in-out infinite}@keyframes nx{50%{transform:translateX(7px)}}
+.th button{transition:transform .35s var(--ease),box-shadow .35s}.th button:hover{transform:translateY(-5px);box-shadow:0 10px 18px #0003}
+#gm img{animation:gx .7s var(--ease)}@keyframes gx{from{opacity:0;transform:scale(1.08)}}
+#tp.sw>*{animation:up .6s var(--ease) both}#tp.sw>*:nth-child(2){animation-delay:.08s}#tp.sw>*:nth-child(3){animation-delay:.16s}
+.rv img{transition:transform .4s var(--ease)}.rv:hover img{transform:scale(1.12) rotate(4deg)}
+.ord,.snd{position:relative;overflow:hidden}.ord::after,.snd::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff66,transparent);transform:skewX(-20deg);transition:left .7s var(--ease);pointer-events:none}.ord:hover::after,.snd:hover::after{left:130%}
+.rp{position:absolute;border-radius:50%;background:#ffffff77;transform:scale(0);animation:rp .7s ease-out forwards;pointer-events:none}@keyframes rp{to{transform:scale(4);opacity:0}}
+.fm input,.fm textarea{transition:border-color .3s,box-shadow .3s,transform .3s}.fm input:focus,.fm textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 4px #c8b27340;transform:translateY(-2px)}
+.fi{transition:box-shadow .4s,transform .4s var(--ease)}.fi:hover{transform:translateX(6px);box-shadow:8px 10px 26px #0000002a}.fi span{transition:transform .5s var(--ease);display:inline-block}.fi.open span{transform:rotate(180deg)}
+.fa{transition:max-height .6s var(--ease),padding .5s var(--ease),opacity .5s;opacity:0}.fi.open .fa{opacity:1}
+.md{display:grid;visibility:hidden;opacity:0;transition:opacity .35s,visibility .35s}.md.on{visibility:visible;opacity:1;backdrop-filter:blur(5px)}
+.mb{animation:none;transform:translateY(40px) scale(.9);opacity:0;transition:transform .55s var(--ease),opacity .4s}.md.on .mb{transform:none;opacity:1}
+#toast{transition:transform .6s var(--ease),opacity .4s}
+#tg{transition:transform .6s var(--ease),background .3s}#tg:hover{transform:rotate(25deg) scale(1.1)}#tg.spin{animation:spin .7s var(--ease)}@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rvl{opacity:1;transform:none;filter:none}}
 </style></head><body>
 <div id="toast"></div>
 <header><div class="wrap hr"><a class="brand" href="#/"><img data-i="logo" alt=""><div><b>Far Spices</b><small>Indonesian Natural Resources</small></div></a>
@@ -145,4 +185,36 @@ $('#ok').onclick=()=>{const t=`Hello Far Spices, I would like to order ${$('#mp'
 $('#tg').onclick=()=>{const d=document.body.classList.toggle('dark');$('#tg').textContent=d?'☀':'☾'};
 $('#bg').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('hashchange',route);route();
+/* ===== ANIMASI TAMBAHAN (JS) ===== */
+(function(){
+ const sp=document.createElement('div');sp.id='sp';document.body.appendChild(sp);
+ const hd=document.querySelector('header');
+ const on=()=>{const m=document.documentElement.scrollHeight-innerHeight;sp.style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';hd.classList.toggle('sc',scrollY>10)};
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);
+ const SEL='.sec-t,.sv,.ph-h,.pc,.big,.row,.band div,.fi,.fq h1,.still,.pg>*,.side2,.th button,.fm';
+ function stagger(){
+  const v=document.querySelector('.view');if(!v)return;
+  v.querySelectorAll(SEL).forEach(e=>{if(!e.closest('.hero'))e.classList.add('rvl')});
+  const g=new Map();
+  v.querySelectorAll('.rvl').forEach(e=>{const p=e.parentNode,n=g.get(p)||0;g.set(p,n+1);e.style.setProperty('--d',Math.min(n,8)*.09+'s');io.observe(e)});
+  const h=v.querySelector('.hero');
+  if(h&&!h.querySelector('.dust')){const d=document.createElement('div');d.className='dust';
+   for(let i=0;i<22;i++){const s=document.createElement('i'),z=3+Math.random()*7;s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+Math.random()*14+'s;--dx:'+((Math.random()*120-60)|0)+'px';d.appendChild(s)}
+   h.appendChild(d)}
+  on();
+ }
+ addEventListener('hashchange',()=>requestAnimationFrame(stagger));
+ requestAnimationFrame(stagger);
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.ord,.snd');
+  if(b){const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)/2,x=document.createElement('span');x.className='rp';x.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.appendChild(x);setTimeout(()=>x.remove(),700)}
+  if(e.target.closest('[data-sv]')){const i=document.getElementById('svcInfo');i.classList.remove('pop');void i.offsetWidth;i.classList.add('pop')}
+  if(e.target.closest('[data-tab]')){const t=document.getElementById('tp');t.classList.remove('sw');void t.offsetWidth;t.classList.add('sw')}
+  if(e.target.closest('#tg')){const t=document.getElementById('tg');t.classList.remove('spin');void t.offsetWidth;t.classList.add('spin')}
+  if(e.target.closest('.hero .ar')){const im=document.querySelector('.hero .ph>img');if(im){im.style.animation='none';void im.offsetWidth;im.style.animation=''}}
+ });
+ const T=c=>c.style.transform='';
+ document.addEventListener('mousemove',e=>{const c=e.target.closest&&e.target.closest('.pc');if(!c||matchMedia('(hover:none)').matches)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition='box-shadow .5s';c.style.transform='perspective(800px) rotateY('+x*8+'deg) rotateX('+(-y*8)+'deg) translateY(-8px) scale(1.03)'});
+ document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.pc');if(c&&!c.contains(e.relatedTarget)){c.style.transition='';T(c)}});
+})();
 </script></body></html>
