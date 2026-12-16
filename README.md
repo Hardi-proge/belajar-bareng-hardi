@@ -7,7 +7,7 @@ Website satu halaman berisi tips, trik, dan AI untuk pekerjaan admin dan tugas h
 - Pembuat prompt interaktif
 - Tujuh file gratis yang bisa diunduh sebagai PDF (termasuk ebook Jago Excel Lebih Cepat)
 - Tools gratis Pembuat Prompt Poster dan Banner UMKM (`prompt-banner-umkm.html`) untuk ChatGPT dan Google Flow
-- Portofolio #VIBECODING: empat website demo (Nusa Armada Cinematic dan Editorial, SDS AL HURRIYAH, Green Hill Resort Kemuning) di folder `portofolio/`, dengan gambar pratinjau di `assets/`
+- Portofolio #VIBECODING: lima website demo (Nusa Armada Cinematic dan Editorial, SDS AL HURRIYAH, Green Hill Resort Kemuning, SDI AL Hurriyah Figma Make) di folder `portofolio/`, dengan gambar pratinjau di `assets/`
 - Jalur belajar dari dasar sampai mahir
 - Animasi yang bisa dimatikan lewat tombol "Animasi"
 
