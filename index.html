@@ -259,6 +259,41 @@ dialog::backdrop{background:rgba(14,19,25,.55)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Portofolio / Vibe Coding */
+#portofolio{background:linear-gradient(180deg,#fff 0%,var(--mist) 100%);overflow:hidden}
+.vc-title{max-width:none;font:800 clamp(44px,9vw,120px)/.95 var(--display);letter-spacing:-.03em;margin:6px 0 14px;background:linear-gradient(100deg,#1f4fd8 0%,#7a3cf0 45%,#ff4a7a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:vcflow 8s ease-in-out infinite alternate}
+.vc-title small{display:inline-block;font-size:.5em;margin-right:.08em;opacity:.85}
+@keyframes vcflow{to{background-position:100% 0}}
+.vc-sub{max-width:62ch;color:var(--soft);margin:0 0 34px}
+.vc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px;padding:0;list-style:none}
+.vc-chips li{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font:600 13px var(--mono);color:var(--soft)}
+.vc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vc{position:relative;display:flex;flex-direction:column;border-radius:26px;background:#fff;border:1px solid var(--line);overflow:hidden;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.vc:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(14,19,25,.45)}
+.vc .stage{position:relative;padding:26px 26px 0;background:var(--bg,#e8eefc);overflow:hidden;min-height:300px}
+.vc .stage::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--glow,#fff);opacity:.55;filter:blur(40px);right:-80px;top:-100px;animation:vcfloat 7s ease-in-out infinite}
+@keyframes vcfloat{50%{transform:translate(-30px,30px) scale(1.1)}}
+.vc .win{position:relative;border-radius:14px 14px 0 0;background:#fff;box-shadow:0 24px 50px -18px rgba(0,0,0,.45);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%;margin-right:70px}
+.vc:hover .win{transform:translateY(-8px) rotate(-1.2deg) scale(1.02)}
+.vc .bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#f1f3f6;border-bottom:1px solid #e2e7ee}
+.vc .bar i{width:9px;height:9px;border-radius:50%;background:#cfd6df}.vc .bar i:nth-child(1){background:#ff6058}.vc .bar i:nth-child(2){background:#ffbd2e}.vc .bar i:nth-child(3){background:#28c840}
+.vc .bar span{margin-left:10px;flex:1;max-width:230px;height:18px;border-radius:9px;background:#fff;font:500 10px/18px var(--mono);color:#7a8694;padding:0 10px;overflow:hidden;white-space:nowrap}
+.vc .win img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.vc .phone{position:absolute;right:28px;bottom:-16px;width:112px;border-radius:20px;border:5px solid #11161d;background:#11161d;box-shadow:0 24px 40px -12px rgba(0,0,0,.55);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.vc:hover .phone{transform:translateY(-18px) rotate(4deg)}
+.vc .phone img{width:100%;height:auto;aspect-ratio:9/19;object-fit:cover;object-position:top}
+.vc .info{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.vc .info .no{font:700 12px var(--mono);color:var(--accent);letter-spacing:.14em}
+.vc h3{font:700 24px/1.2 var(--display);margin:0}
+.vc p{margin:0;color:var(--soft);font-size:15.5px}
+.vc .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.vc .tags span{font:600 12px var(--mono);padding:4px 10px;border-radius:999px;background:var(--mist);border:1px solid var(--line)}
+.vc .go{display:inline-flex;align-items:center;gap:8px;font:700 15px var(--body);color:var(--accent);margin-top:6px}
+.vc .go svg{width:18px;height:18px;transition:transform .3s}.vc:hover .go svg{transform:translate(4px,-4px)}
+@media(max-width:860px){.vc-grid{grid-template-columns:1fr}.vc .stage{min-height:0}}
+@media(max-width:480px){.vc .win{margin-right:46px}.vc .phone{width:86px;right:18px}.vc .stage{padding:18px 18px 0}.vc h3{font-size:21px}}
+.nomo .vc-title,.nomo .vc .stage::before{animation:none}
 </style>
 </head>
 <body>
@@ -272,6 +307,7 @@ dialog::backdrop{background:rgba(14,19,25,.55)}
           <li><a href="#jalur">Jalur belajar</a></li>
           <li><a href="#tips">Tips &amp; Trik</a></li>
           <li><a href="#prompt">Coba prompt</a></li>
+          <li><a href="#portofolio">Portofolio</a></li>
           <li><a href="#gratis">File gratis</a></li>
           <li><a class="cta" href="#gratis">Unduh gratis</a></li>
         </ul>
@@ -411,6 +447,29 @@ dialog::backdrop{background:rgba(14,19,25,.55)}
           <button class="btn primary" id="copy" type="button">Salin prompt</button>
           <p class="status" id="copystatus" role="status"></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portofolio">
+    <div class="wrap">
+      <p class="label">Portofolio</p>
+      <h2 class="vc-title" aria-label="Vibe Coding"><small>#</small>VIBECODING</h2>
+      <p class="vc-sub">Empat website yang saya buat dengan vibe coding: cukup menjelaskan ide ke AI, lalu memolesnya sampai jadi. Klik kartu untuk membuka demo yang bisa dicoba langsung.</p>
+      <ul class="vc-chips" aria-label="Tagar"><li>#vibecoding</li><li>#buatwebsitedenganAI</li><li>#claude</li><li>#figmatocode</li></ul>
+      <div class="vc-grid">
+        <a class="vc rv" href="portofolio/nusa-armada-cinematic.html" target="_blank" rel="noopener" aria-label="Buka demo Nusa Armada: Cinematic Dark">
+          <div class="stage" style="--bg:#0d1118;--glow:#ff2d3d"><div class="win"><div class="bar"><i></i><i></i><i></i><span>nusaarmada.co.id</span></div><img src="assets/nusa-armada-cinematic.jpg" alt="Tampilan desktop Nusa Armada: Cinematic Dark" loading="lazy" width="1440" height="900"></div><div class="phone"><img src="assets/nusa-armada-cinematic-mobile.jpg" alt="Tampilan mobile Nusa Armada: Cinematic Dark" loading="lazy"></div></div>
+          <div class="info"><span class="no">01</span><h3>Nusa Armada: Cinematic Dark</h3><p>Company profile pengadaan kendaraan bergaya otomotif premium: garis kecepatan, mobil yang tergambar sendiri, dan kartu 3D yang mengikuti kursor.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Canvas</span></div><span class="go">Buka demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a>
+        <a class="vc rv" href="portofolio/nusa-armada-editorial.html" target="_blank" rel="noopener" aria-label="Buka demo Nusa Armada: Editorial Light">
+          <div class="stage" style="--bg:#ece6d9;--glow:#ff4a1c"><div class="win"><div class="bar"><i></i><i></i><i></i><span>nusaarmada.co.id</span></div><img src="assets/nusa-armada-editorial.jpg" alt="Tampilan desktop Nusa Armada: Editorial Light" loading="lazy" width="1440" height="900"></div><div class="phone"><img src="assets/nusa-armada-editorial-mobile.jpg" alt="Tampilan mobile Nusa Armada: Editorial Light" loading="lazy"></div></div>
+          <div class="info"><span class="no">02</span><h3>Nusa Armada: Editorial Light</h3><p>Versi editorial yang bersih: tipografi serif besar, gambar teknik mobil, kartu layanan yang menumpuk, dan pemilih armada interaktif.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span></div><span class="go">Buka demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a>
+        <a class="vc rv" href="portofolio/sds-al-hurriyah.html" target="_blank" rel="noopener" aria-label="Buka demo Website SDS Al-Huriah">
+          <div class="stage" style="--bg:#e3f3ec;--glow:#2aa84a"><div class="win"><div class="bar"><i></i><i></i><i></i><span>sdsalhuriah.sch.id</span></div><img src="assets/sds-al-hurriyah.jpg" alt="Tampilan desktop Website SDS Al-Huriah" loading="lazy" width="1440" height="900"></div><div class="phone"><img src="assets/sds-al-hurriyah-mobile.jpg" alt="Tampilan mobile Website SDS Al-Huriah" loading="lazy"></div></div>
+          <div class="info"><span class="no">03</span><h3>Website SDS Al-Huriah</h3><p>Website sekolah dasar di Tambora, Jakarta Barat, memakai logo asli, data sekolah, info PPDB, dan tombol WhatsApp. Rapi di HP.</p><div class="tags"><span>Website sekolah</span><span>Responsif</span><span>WhatsApp</span></div><span class="go">Buka demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a>
+        <a class="vc rv" href="portofolio/green-hill-resort-kemuning.html" target="_blank" rel="noopener" aria-label="Buka demo Green Hill Resort Kemuning">
+          <div class="stage" style="--bg:#dff3ee;--glow:#0a8572"><div class="win"><div class="bar"><i></i><i></i><i></i><span>greenhillkemuning.com</span></div><img src="assets/green-hill-resort-kemuning.jpg" alt="Tampilan desktop Green Hill Resort Kemuning" loading="lazy" width="1440" height="900"></div><div class="phone"><img src="assets/green-hill-resort-kemuning-mobile.jpg" alt="Tampilan mobile Green Hill Resort Kemuning" loading="lazy"></div></div>
+          <div class="info"><span class="no">04</span><h3>Green Hill Resort Kemuning</h3><p>Dibangun dari desain Figma: lima halaman, filter villa, galeri dengan lightbox, testimoni otomatis, dan form kontak.</p><div class="tags"><span>Dari Figma</span><span>5 halaman</span><span>Animasi</span></div><span class="go">Buka demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div></a>
       </div>
     </div>
   </section>
