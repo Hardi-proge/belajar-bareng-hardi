@@ -5,7 +5,7 @@ Website satu halaman berisi tips, trik, dan AI untuk pekerjaan admin dan tugas h
 ## Isi
 - Tips & Trik AI (9 tips) dengan langkah, prompt contoh, dan kesalahan umum
 - Pembuat prompt interaktif
-- Delapan file gratis yang bisa diunduh sebagai PDF (termasuk ebook Jago Excel Lebih Cepat)
+- Sembilan file gratis yang bisa diunduh sebagai PDF (termasuk ebook Jago Excel Lebih Cepat)
 - Tools gratis Pembuat Prompt Poster dan Banner UMKM (`prompt-banner-umkm.html`) untuk ChatGPT dan Google Flow
 - Portofolio #VIBECODING: enam website demo (Far Spices dari Figma, Nusa Armada Cinematic dan Editorial, SDS AL HURRIYAH, Green Hill Resort Kemuning, SDI AL Hurriyah Figma Make) di folder `portofolio/`, dengan gambar pratinjau di `assets/`
 - Jalur belajar dari dasar sampai mahir
