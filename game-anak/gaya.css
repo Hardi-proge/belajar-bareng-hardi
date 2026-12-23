@@ -24,6 +24,7 @@ a.game:active img{transform:scale(.98)}
 .game:first-child h2{font-size:clamp(31px,4.4vw,46px)}
 .game p{font-size:19px;line-height:1.35;margin:5px auto 0;max-width:26ch;text-wrap:balance}
 .game:first-child p{max-width:none}
+.tingkat{display:inline-block;margin-top:8px;font-weight:800;font-size:18px;line-height:1;background:var(--kuning);padding:9px 16px 6px;border-radius:12px}
 .tombol{display:inline-block;margin-top:14px;min-width:170px;font-weight:800;font-size:28px;line-height:1;color:#fff;background:var(--koral);padding:18px 32px 14px;border-radius:99px;box-shadow:0 7px 0 var(--koral-tua);transition:transform .08s,box-shadow .08s}
 .game:first-child .tombol{font-size:34px;min-width:230px}
 a.game:active .tombol{transform:translateY(5px);box-shadow:0 2px 0 var(--koral-tua)}

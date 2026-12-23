@@ -23,7 +23,8 @@
       const a = buat('a', 'game'), level = levelTerakhir(game);
       // Saat dibuka dari berkas di laptop, alamat folder harus menyebut index.html
       a.href = location.protocol === 'file:' ? game.alamat + 'index.html' : game.alamat;
-      a.append(gambar(game.gambar, 1400, 980), buat('h2', '', game.nama), buat('p', '', game.ajakan),
+      a.append(gambar(game.gambar, 1400, 980), buat('h2', '', game.nama),
+        ...(game.tingkat ? [buat('span', 'tingkat', game.tingkat)] : []), buat('p', '', game.ajakan),
         buat('span', 'tombol', level ? `Lanjut level ${level}` : 'Main'));
       a.addEventListener('click', () => ingatan.tulis(game.alamat));
       return a;
@@ -33,7 +34,7 @@
     document.getElementById('pulau').replaceChildren(...pulau, kosong);
 
     document.getElementById('rincian').replaceChildren(...window.DAFTAR_GAME.flatMap(game =>
-      [buat('dt', '', game.nama), buat('dd', '', `Umur ${game.umur}. ${game.belajar}`)]));
+      [buat('dt', '', game.nama), buat('dd', '', [game.tingkat && `${game.tingkat}.`, `Umur ${game.umur}.`, game.untuk, game.belajar].filter(Boolean).join(' '))]));
   }
 
   tampilkan();
