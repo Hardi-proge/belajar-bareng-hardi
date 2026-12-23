@@ -19,4 +19,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal huruf, suku kata, mengeja, dan membaca kalimat pendek. Ada 100 level dan 48 kata bergambar.',
     simpanan: 'perahu-kemajuan',
   },
+  {
+    nama: 'Warung Kancil',
+    alamat: '../game-warung/',
+    gambar: 'gambar/pulau-warung.webp',
+    ajakan: 'Jaga warung, layani pembeli, dan hitung uangnya.',
+    umur: '5 sampai 9 tahun',
+    belajar: 'Mengenal uang rupiah, membayar dengan pas, menjumlah belanja, dan memberi kembalian. Ada 100 level.',
+    simpanan: 'warung-kemajuan',
+  },
 ];
