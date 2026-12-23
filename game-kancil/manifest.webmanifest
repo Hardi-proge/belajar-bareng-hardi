@@ -1,0 +1,17 @@
+{
+  "name": "Kancil Panen Buah",
+  "short_name": "Kancil",
+  "description": "Game 3D anak untuk belajar berhitung dan mengenal hewan dan buah.",
+  "lang": "id",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#8fdbe4",
+  "theme_color": "#5cc9d6",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
