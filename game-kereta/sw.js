@@ -2,7 +2,7 @@
 // Saat ada internet, versi terbaru selalu diambil dulu.
 'use strict';
 importScripts('js/level.js');
-const SIMPANAN = 'kereta-v1';
+const SIMPANAN = 'kereta-v2';
 const BERKAS = ['./', 'gaya.css', 'manifest.webmanifest', 'ikon/ikon-192.png', 'vendor/three.min.js', 'vendor/grandstander.woff2',
   ...['level', 'bentuk', 'tokoh', 'alat', 'rumah', 'hewan', 'benda', 'kereta', 'dunia', 'hadiah', 'peta', 'suara', 'main'].map(n => `js/${n}.js`), ...Object.keys(Level.BENDA).map(k => `gambar/benda/${k}.webp`),
   ...['mahkota', 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `gambar/hadiah/${n}.webp`)];
