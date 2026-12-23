@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Warung Kancil: game 3D belajar uang rupiah</title>
+<meta name="description" content="Game 3D gratis untuk anak. Jaga warung, layani pembeli, dan belajar uang rupiah, menjumlah, dan memberi kembalian.">
+<meta name="theme-color" content="#f0a500">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png">
+<link rel="apple-touch-icon" href="ikon/ikon-192.png">
+<meta name="apple-mobile-web-app-title" content="Warung Kancil">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="layar" aria-label="Dunia game Warung Kancil"></canvas>
+
+<div id="hud" class="mati">
+  <div id="kiri"><span id="level"></span><div id="bintang" role="img" aria-label="Bintang"></div></div>
+  <div id="kartu" aria-live="polite">
+    <div><p id="kartu-teks"></p><p id="hitung"></p><div id="chip"></div></div>
+  </div>
+  <button id="jeda" class="bulat kecil" aria-label="Jeda">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11h6v26h-6zM28 11h6v26h-6z"/></svg>
+  </button>
+  <div id="petunjuk"></div>
+</div>
+
+<button id="suara" class="bulat kecil" aria-label="Matikan suara">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 18h8l11-9v30l-11-9H7z"/><g class="on"><path d="M31 17q7 7 0 14M36 11q13 13 0 26"/></g><g class="off"><path d="m32 19 10 10m0-10L32 29"/></g></svg>
+</button>
+
+<div id="seru" aria-hidden="true"></div>
+
+<main id="judul">
+  <h1><span>Warung</span> <span>Kancil</span></h1>
+  <button id="main" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="main-teks">Main</span></button>
+  <div class="baris"><button id="pilih" class="sedang">Pilih level</button> <button id="buka-buku" class="sedang">Buku uang</button> <button id="buka-lemari" class="sedang">Piala</button></div>
+  <a href="../game-anak/index.html">Game lainnya</a>
+</main>
+
+<section id="menang" class="mati" aria-label="Kamu menang">
+  <h2 id="menang-judul"></h2>
+  <div id="menang-bintang"></div>
+  <p id="menang-piala"></p>
+  <div id="barang-level"></div>
+  <div id="menang-tombol">
+    <button id="lagi" class="sedang">Main lagi</button>
+    <button id="lanjut" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="lanjut-teks"></span></button>
+    <button id="pilih2" class="sedang">Pilih level</button>
+  </div>
+</section>
+
+<section id="layar-jeda" class="mati" aria-label="Game dijeda">
+  <div>
+    <h2>Istirahat dulu</h2>
+    <p id="jeda-teks"></p>
+    <button id="teruskan" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Lanjut</button>
+    <button id="ulangi" class="sedang">Ulangi level</button>
+    <button id="pilih3" class="sedang">Pilih level</button>
+    <button id="buka-buku2" class="sedang">Buku uang</button>
+    <button id="buka-lemari2" class="sedang">Lemari piala</button>
+  </div>
+</section>
+
+<section id="buku" class="mati lembar" aria-label="Buku uang">
+  <header><h2>Buku uang</h2><button id="buku-kembali" class="sedang">Kembali</button></header>
+  <div id="buku-gulir" class="gulir"><p id="buku-jumlah">Tekan uangnya untuk mendengar namanya.</p><div id="buku-isi"></div></div>
+</section>
+
+<section id="lemari" class="mati lembar" aria-label="Lemari piala">
+  <header><h2>Lemari piala</h2><button id="lemari-kembali" class="sedang">Kembali</button></header>
+  <div id="lemari-gulir" class="gulir"><div id="lemari-isi"></div></div>
+</section>
+
+<section id="peta" class="mati lembar" aria-label="Pilih level">
+  <header><h2>Pilih level</h2><button id="peta-kembali" class="sedang">Kembali</button></header>
+  <div id="daftar" class="gulir"></div>
+</section>
+
+<p id="putar" class="mati"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="5" width="18" height="32" rx="4"/><path d="M6 33a19 19 0 0 0 12 11m-1-7 2 7-7 1"/></svg>Putar HP ke samping, ya</p>
+
+<p id="gagal" hidden>Browser ini belum bisa menampilkan gambar 3D. Coba buka dengan Chrome, Edge, atau Safari versi terbaru.</p>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/level.js"></script>
+<script src="js/bentuk.js"></script>
+<script src="js/tokoh.js"></script>
+<script src="js/warung.js"></script>
+<script src="js/benda.js"></script>
+<script src="js/hadiah.js"></script>
+<script src="js/dunia.js"></script>
+<script src="js/suara.js"></script>
+<script src="js/main.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});</script>
+</body>
+</html>
