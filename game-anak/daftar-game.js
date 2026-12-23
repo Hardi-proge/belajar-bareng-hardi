@@ -48,4 +48,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal 16 bentuk, mencocokkan, memutar, dan menyusun dari bawah ke atas. Ada 100 bangunan dan mode bangun bebas.',
     simpanan: 'tukang-kemajuan',
   },
+  {
+    nama: 'Koki Cilik',
+    alamat: '../game-koki/',
+    gambar: 'gambar/pulau-koki.webp',
+    ajakan: 'Potong, aduk, dan goreng masakan Indonesia untuk teman hewan.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengikuti urutan resep, menakar setengah dan seperempat, menghitung bahan, dan mengenal masakan daerah. Ada 100 masakan dan mode masak bebas.',
+    simpanan: 'koki-kemajuan',
+  },
 ];
