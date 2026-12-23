@@ -39,4 +39,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal 10 daerah di Indonesia: rumah adat, makanan, hewan, alat musik, dan letaknya di peta. Ada 100 level.',
     simpanan: 'kereta-kemajuan',
   },
+  {
+    nama: 'Tukang Bangun Cilik',
+    alamat: '../game-tukang/',
+    gambar: 'gambar/pulau-tukang.webp',
+    ajakan: 'Susun balok jadi rumah dan jembatan, lalu lihat kotamu tumbuh.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal 16 bentuk, mencocokkan, memutar, dan menyusun dari bawah ke atas. Ada 100 bangunan dan mode bangun bebas.',
+    simpanan: 'tukang-kemajuan',
+  },
 ];
