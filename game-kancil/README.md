@@ -10,6 +10,8 @@ Buka alamat game di HP lewat GitHub Pages, lalu:
 - Android (Chrome): menu titik tiga, "Tambahkan ke layar utama" atau "Instal aplikasi".
 - iPhone (Safari): tombol Bagikan, "Tambahkan ke Layar Utama".
 
+Di HP, game dimainkan mendatar dan layar penuh. Di iPhone, putar HP sendiri karena browsernya tidak mengizinkan kunci arah.
+
 Setelah dibuka sekali dengan internet, game bisa dimainkan tanpa internet (`sw.js`).
 
 ## Cara main
