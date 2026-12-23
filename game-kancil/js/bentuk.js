@@ -113,6 +113,35 @@ K.modelBuah = {
     }
     b.push(K.bagian(K.kapsul(.03, .12), '#94603A', [0, .44, 0]), daunKecil(.18, .48, 0, .3), daunKecil(-.17, .47, .03, -.3, .9));
     return b;
+  },
+  nanas: () => {
+    const b = [K.bagian(K.bola(1, 22), '#E9A32B', [0, -.08, 0], undefined, [.3, .39, .3])];
+    for (let i = 0; i < 90; i++) { // sisik
+      const y = 1 - 2 * (i + .5) / 90, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+      b.push(K.bagian(new THREE.OctahedronGeometry(.062), i % 2 ? '#F6BE3B' : '#D98A22', [Math.cos(a) * r * .3, y * .39 - .08, Math.sin(a) * r * .3], [0, -a, 0], [.6, 1, 1]));
+    }
+    for (let i = 0; i < 16; i++) { // mahkota daun
+      const a = i * 2.4, d = i < 9 ? .75 : .3, m = new THREE.Matrix4().makeRotationY(a).setPosition(0, .27, 0);
+      b.push(K.bagian(new THREE.ConeGeometry(.06, .38, 6), (x, y) => y > 0 ? '#5CC06A' : '#2F8F4E', [Math.sin(d) * .17, .13 * Math.cos(d) + (i < 9 ? 0 : .06), 0], [0, 0, -d], [1, 1, .45]).applyMatrix4(m));
+    }
+    return b;
+  },
+  jeruk: () => [K.bagian(K.bola(.36, 26), (x, y) => y > .3 ? '#FF9A1F' : '#FF8A14', undefined, undefined, [1, .92, 1]), K.bagian(K.bola(.05, 10), '#5b8f3a', [0, .33, 0], undefined, [1, .5, 1]),
+    K.bagian(K.kapsul(.022, .08), '#7a5a2b', [0, .38, 0]), daunKecil(.17, .41, .02, .3, 1.05)],
+  manggis: () => {
+    const b = [K.bagian(K.bola(.35, 26), '#6B2A5B', undefined, undefined, [1, .92, 1]), K.bagian(K.kapsul(.045, .1), '#7C8F3E', [0, .42, 0])];
+    for (let i = 0; i < 4; i++) b.push(K.bagian(K.bola(1, 14), '#8DB84F', [Math.cos(i * 1.571) * .13, .31, Math.sin(i * 1.571) * .13], [0, -i * 1.571, -.3], [.14, .04, .12]));
+    for (let i = 0; i < 6; i++) b.push(K.bagian(K.bola(.035, 8), '#C99A7E', [Math.cos(i * 1.047) * .055, -.325, Math.sin(i * 1.047) * .055], undefined, [1, .4, 1]));
+    return b;
+  },
+  durian: () => {
+    const b = [K.bagian(K.bola(1, 20), '#8E9A35', undefined, undefined, [.34, .4, .34]), K.bagian(K.kapsul(.045, .16), '#7a5a2b', [0, .47, 0])];
+    for (let i = 0; i < 130; i++) {
+      const y = 1 - 2 * (i + .5) / 130, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r);
+      const m = new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v)).setPosition(v.x * .34, v.y * .4, v.z * .34);
+      b.push(K.bagian(new THREE.ConeGeometry(.06, .12, 5), (x, q) => q > 0 ? '#D6D867' : '#93A03A', [0, .04, 0]).applyMatrix4(m));
+    }
+    return b;
   }
 };
 K.geoBuah = {};

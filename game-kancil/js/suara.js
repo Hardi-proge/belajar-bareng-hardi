@@ -54,9 +54,11 @@ K.suara = (() => {
     jeda() { clearInterval(jadwal); jadwal = 0; ac?.suspend(); if ('speechSynthesis' in window) speechSynthesis.cancel(); },
     main(nama, n) { if (ac && !senyap && ac.state === 'running') E[nama](ac.currentTime, n); },
     // Dibacakan hanya bila perangkat punya suara bahasa Indonesia
+    get adaUcapan() { return !!suaraId; },
+    siap() { ac?.resume(); }, // efek suara tetap terdengar di buku tanpa musik
     ucap(teks) {
       if (senyap || !suaraId) return;
-      speechSynthesis.cancel();
+      speechSynthesis.cancel(); if (!teks) return;
       const u = new SpeechSynthesisUtterance(teks); u.voice = suaraId; u.lang = suaraId.lang; u.pitch = 1.25; u.rate = .95;
       speechSynthesis.speak(u);
     },

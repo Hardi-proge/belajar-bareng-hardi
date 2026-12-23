@@ -1,6 +1,6 @@
 # Kancil Panen Buah
 
-Game 3D untuk anak umur sekitar 4 sampai 8 tahun. Kancil menjelajahi tiga pulau, mengumpulkan buah sesuai jumlah yang diminta teman-temannya, dan belajar berhitung 1 sampai 5. Tidak ada kalah dan tidak ada batas waktu.
+Game 3D untuk anak umur sekitar 4 sampai 8 tahun. Kancil menjelajahi pulau-pulau, membantu teman-temannya, dan belajar berhitung sambil mengenal hewan dan buah. Ada 100 level, tidak ada kalah, dan tidak ada batas waktu.
 
 ## Menjalankan
 Buka `game-kancil/index.html` di browser (klik dua kali juga bisa), atau lewat GitHub Pages di alamat `/game-kancil/`. Tidak perlu internet dan tidak perlu proses build.
@@ -11,19 +11,42 @@ Buka `game-kancil/index.html` di browser (klik dua kali juga bisa), atau lewat G
 | Berjalan | tombol panah atau WASD | sentuh layar lalu geser |
 | Lompat | spasi | tombol Lompat |
 
-1. Kumpulkan buah yang diminta. Buah yang keliru tidak ikut terbawa, dan permintaannya diingatkan lagi.
+1. Kumpulkan buah yang diminta, atau datangi peti dengan angka jawaban yang benar. Kalau keliru, anak bisa langsung mencoba lagi.
 2. Antar ke teman yang meminta. Buah dihitung satu per satu.
 3. Seberangi jembatan yang muncul ke pulau berikutnya.
-4. Setelah Monyet, Gajah, dan Kura-kura kebagian, semua berpesta.
 
-Bonus: pantulkan Kancil di jamur merah untuk mengambil tiga bintang.
+Bonus: pantulkan Kancil di jamur merah untuk mengambil tiga bintang di setiap level.
+
+## 100 level
+| Level | Dunia | Yang dipelajari |
+|---|---|---|
+| 1-10 | Pantai Pagi | Menghitung 1 sampai 5 |
+| 11-20 | Kebun Buah | Menghitung sampai 10 |
+| 21-30 | Pulau Senja | Urutan angka sampai 20 |
+| 31-40 | Hutan Hijau | Penjumlahan sampai 10 |
+| 41-50 | Malam Bintang | Pengurangan sampai 10 |
+| 51-60 | Pulau Salju | Puluhan dan satuan |
+| 61-70 | Padang Emas | Penjumlahan sampai 20 |
+| 71-80 | Pulau Permen | Pengurangan sampai 20 |
+| 81-90 | Laut Karang | Bilangan sampai 100 |
+| 91-100 | Pulau Pelangi | Tambah dan kurang sampai 100 |
+
+Level terbuka satu per satu. Level pertama tiap dunia selalu terbuka, supaya anak yang lebih besar bisa mulai dari yang sesuai.
+
+## Jeda dan simpan
+Tombol Jeda menghentikan permainan. Level yang sudah selesai dan bintangnya tersimpan otomatis di browser perangkat itu (localStorage), jadi bisa dilanjutkan lain waktu. Level yang ditinggalkan di tengah jalan diulang dari awal. Kemajuan hilang bila data browser dihapus, dan tidak berpindah ke perangkat lain.
+
+## Buku Hewan dan buah
+Berisi gambar dan penjelasan singkat 4 hewan dan 8 buah. Bisa dibuka dari layar judul atau layar jeda. Setiap level selesai, satu pengetahuan juga ditampilkan.
 
 ## Isi folder
 - `js/bentuk.js`: alat penyusun model, buah, dan bintang
-- `js/dunia.js`: pulau, laut, tanaman, jembatan. Letak buah diatur di `K.pulau`
+- `js/kamus.js`: isi buku Hewan dan buah
+- `js/level.js`: tema 10 dunia, soal, dan susunan 100 level
+- `js/dunia.js`: pulau, laut, tanaman, jembatan
 - `js/tokoh.js`: Kancil, Monyet, Gajah, Kura-kura
 - `js/suara.js`: musik dan efek suara
-- `js/main.js`: alur permainan. Permintaan buah diatur di `MISI`
+- `js/main.js`: alur permainan, kendali, dan tampilan
 - `vendor/`: Three.js dan font
 - `gambar/`: tangkapan layar
 

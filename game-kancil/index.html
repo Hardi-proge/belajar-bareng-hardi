@@ -12,11 +12,14 @@
 <canvas id="layar" aria-label="Dunia game Kancil Panen Buah"></canvas>
 
 <div id="hud" class="mati">
-  <div id="bintang" aria-label="Bintang bonus"></div>
+  <div id="kiri"><span id="level"></span><div id="bintang" role="img" aria-label="Bintang bonus"></div></div>
   <div id="kartu" aria-live="polite">
     <img id="kartu-teman" alt="">
-    <div><p id="kartu-teks"></p><div id="slot"></div></div>
+    <div><p id="kartu-teks"></p><p id="soal"></p><div id="bantu" aria-hidden="true"></div><div id="slot"></div></div>
   </div>
+  <button id="jeda" class="bulat kecil" aria-label="Jeda">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 11h6v26h-6zM28 11h6v26h-6z"/></svg>
+  </button>
   <button id="lompat" class="bulat" aria-label="Lompat">
     <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8 40 25H30v14H18V25H8z"/></svg>
     <span>Lompat</span>
@@ -33,21 +36,47 @@
 
 <main id="judul">
   <h1><span>Kancil</span> <span>Panen Buah</span></h1>
-  <button id="main" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Main</button>
+  <button id="main" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="main-teks">Main</span></button>
+  <div class="baris"><button id="pilih" class="sedang">Pilih level</button> <button id="buku" class="sedang">Hewan dan buah</button></div>
   <a href="../index.html">Kembali ke Belajar Bareng Hardi</a>
 </main>
 
 <section id="menang" class="mati" aria-label="Kamu menang">
-  <h2>Hore, panen selesai!</h2>
+  <h2 id="menang-judul"></h2>
   <div id="menang-bintang"></div>
   <p id="menang-teks"></p>
-  <button id="lagi" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Main lagi</button>
+  <button id="fakta" aria-label="Bacakan lagi"><img alt=""><span><b></b><span></span></span></button>
+  <button id="lanjut" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="lanjut-teks"></span></button>
+  <div><button id="lagi" class="sedang">Main lagi</button> <button id="pilih2" class="sedang">Pilih level</button></div>
+</section>
+
+<section id="layar-jeda" class="mati" aria-label="Game dijeda">
+  <div>
+    <h2>Istirahat dulu</h2>
+    <p id="jeda-teks"></p>
+    <button id="teruskan" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Lanjut</button>
+    <button id="ulangi" class="sedang">Ulangi level</button>
+    <button id="pilih3" class="sedang">Pilih level</button>
+    <button id="buku2" class="sedang">Hewan dan buah</button>
+  </div>
+</section>
+
+<section id="kamus" class="mati lembar" aria-label="Hewan dan buah">
+  <header><h2>Hewan dan buah</h2><button id="kamus-kembali" class="sedang">Kembali</button></header>
+  <div id="kamus-isi" class="gulir"></div>
+</section>
+
+<section id="peta" class="mati lembar" aria-label="Pilih level">
+  <header><h2>Pilih level</h2><button id="peta-kembali" class="sedang">Kembali</button></header>
+  <div id="daftar" class="gulir"></div>
 </section>
 
 <p id="gagal" hidden>Browser ini belum bisa menampilkan gambar 3D. Coba buka dengan Chrome, Edge, atau Safari versi terbaru.</p>
 
 <script src="vendor/three.min.js"></script>
 <script src="js/bentuk.js"></script>
+<script src="js/kamus.js"></script>
+<script src="js/level.js"></script>
 <script src="js/dunia.js"></script>
 <script src="js/tokoh.js"></script>
 <script src="js/suara.js"></script>
