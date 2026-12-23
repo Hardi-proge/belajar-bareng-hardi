@@ -28,4 +28,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal uang rupiah, membayar dengan pas, menjumlah belanja, dan memberi kembalian. Ada 100 level.',
     simpanan: 'warung-kemajuan',
   },
+  {
+    nama: 'Kereta Nusantara',
+    alamat: '../game-kereta/',
+    gambar: 'gambar/pulau-kereta.webp',
+    ajakan: 'Naik kereta keliling Indonesia dan angkut benda khasnya.',
+    umur: '5 sampai 10 tahun',
+    belajar: 'Mengenal 10 daerah di Indonesia: rumah adat, makanan, hewan, alat musik, dan letaknya di peta. Ada 100 level.',
+    simpanan: 'kereta-kemajuan',
+  },
 ];
