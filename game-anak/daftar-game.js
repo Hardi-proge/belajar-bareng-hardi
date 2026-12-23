@@ -10,4 +10,13 @@ window.DAFTAR_GAME = [
     belajar: 'Berhitung sampai 100, tambah, kurang, dan mengenal hewan dan buah. Ada 100 level.',
     simpanan: 'kancil-kemajuan',               // boleh dikosongkan kalau gamenya tidak menyimpan level
   },
+  {
+    nama: 'Perahu Huruf',
+    alamat: '../game-perahu/',
+    gambar: 'gambar/pulau-perahu.webp',
+    ajakan: 'Kemudikan perahu dan susun huruf menjadi kata.',
+    umur: '4 sampai 8 tahun',
+    belajar: 'Mengenal huruf, suku kata, mengeja, dan membaca kalimat pendek. Ada 100 level dan 48 kata bergambar.',
+    simpanan: 'perahu-kemajuan',
+  },
 ];
