@@ -279,10 +279,11 @@
   };
 
   // ---------- Langkah permainan ----------
-  let kembang = 0, layarLama = null;
+  let kembang = 0, layarLama = null, kelasMain = null;
   const pegas = u => u < 1 ? Math.max(.001, 1 - Math.pow(1 - Math.max(0, u), 3) * Math.cos(Math.max(0, u) * 9)) : 1;
   const langkah = dt => {
-    if (layarLama !== layar) { document.body.classList.toggle('main', layar === 'main'); if (!['peta', 'jeda', 'buku', 'lemari'].includes(layar)) { const balik = layarLama === null || layarLama === 'judul' || layar === 'judul'; layarLama = layar; terlihatDariDepan(); if (balik) gerakKamera(0, true); } }
+    if (kelasMain !== (layar === 'main')) document.body.classList.toggle('main', kelasMain = layar === 'main'); // di HP, tombol suara hanya tampil di luar permainan
+    if (layarLama !== layar) { if (!['peta', 'jeda', 'buku', 'lemari'].includes(layar)) { const balik = layarLama === null || layarLama === 'judul' || layar === 'judul'; layarLama = layar; terlihatDariDepan(); if (balik) gerakKamera(0, true); } }
     if (['peta', 'jeda', 'buku', 'lemari'].includes(layar)) return;
     t += dt; K.waktu.value = t; const siap = tugas.filter(x => x.s <= t); tugas = tugas.filter(x => x.s > t); siap.forEach(x => x.f());
     kancil.gerak(t, { senang: layar !== 'main' || fase === 'benar' }); gerakPembeli(dt); K.gerakDunia(t);
