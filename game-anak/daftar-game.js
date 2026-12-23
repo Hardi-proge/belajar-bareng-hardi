@@ -34,6 +34,8 @@ window.DAFTAR_GAME = [
     gambar: 'gambar/pulau-kereta.webp',
     ajakan: 'Naik kereta keliling Indonesia dan angkut benda khasnya.',
     umur: '5 sampai 10 tahun',
+    tingkat: 'Game Menengah',                  // boleh dihapus; tampil di pulau dan di keterangan orang tua
+    untuk: 'Cocok untuk anak yang sudah lancar membaca.',
     belajar: 'Mengenal 10 daerah di Indonesia: rumah adat, makanan, hewan, alat musik, dan letaknya di peta. Ada 100 level.',
     simpanan: 'kereta-kemajuan',
   },
