@@ -250,7 +250,7 @@
     P.p.set(p.x + K.PESTA[3][0], 0, p.z + K.PESTA[3][1]); P.p.y = K.lantai(P.p.x, P.p.z); P.v.set(0, 0, 0); P.arah = 0; P.darat = true;
     $('hud').classList.add('mati'); $('menang').classList.remove('mati');
     [...$('menang-bintang').children].forEach((e, i) => e.classList.toggle('isi', i < n));
-    $('menang-judul').textContent = tamat ? 'Hebat, 100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
+    $('menang-judul').textContent = tamat ? '100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
     $('menang-teks').textContent = n === 3 ? 'Semua bintang ketemu. Hebat!' : `Bintang: ${n} dari 3. Coba pantul di jamur merah!`;
     // Satu pengetahuan singkat tentang hewan atau buah di level ini, bergantian tiap level
     const tokohLevel = ['kancil', ...MISI.map(m => m.teman)], buahLevel = [...new Set(MISI.flatMap(m => Object.keys(m.minta)))];
