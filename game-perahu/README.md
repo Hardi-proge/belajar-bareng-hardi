@@ -19,6 +19,8 @@ Bonus: tiga bintang di setiap level. Kata yang sudah dieja masuk ke Album kata.
 
 Hadiah: 10 level sebuah dunia selesai semua mendapat piala dunia itu, dan 100 level selesai semua mendapat mahkota yang lalu dipakai Kancil. Semuanya tersimpan di Lemari piala.
 
+Keluar: tekan Jeda lalu Keluar untuk kembali ke layar awal, lalu Keluar di layar awal untuk membuka Pulau Main.
+
 ## 100 level
 | Level | Dunia | Yang dipelajari |
 |---|---|---|

@@ -413,10 +413,16 @@
   // Font dimuat dulu supaya tulisan di balok memakai huruf yang sama dengan tombol
   document.fonts?.load('800 128px Grandstander', 'Aa').catch(() => {});
 
-  $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main';
+  const tulisMain = () => { $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main'; }; tulisMain();
   const judul = () => { ['A', 'B', 'C'].forEach(h => { tambahRakit(h).u = 1; }); };
   siapkan(kemajuan.terakhir); judul(); document.fonts?.load('800 128px Grandstander', 'ABC').then(() => { if (layar === 'judul') { lepasRakit(false); K.buangTekstur(); judul(); } }, () => {});
   ukur(); langkah(.016); gerakKamera(0, true); 
+  // Keluar dari level: kembali ke layar awal. Level yang belum selesai diulang dari awal nanti.
+  $('keluar').addEventListener('click', () => {
+    layar = 'judul'; sembunyi('layar-jeda'); tampil('judul'); siapkan(kemajuan.terakhir); judul(); tulisMain(); langkah(.016); gerakKamera(0, true);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    try { screen.orientation.unlock(); } catch { /* tidak didukung */ }
+  });
   // Dipakai untuk pengujian otomatis: lihat README
   window.PERAHU = {
     langkah, mainkan, adegan, arahkan: x => { X.tuju = x; }, render, gambar: () => { render.shadowMap.needsUpdate = true; render.render(adegan, kamera); }, berhenti: () => { henti = true; },

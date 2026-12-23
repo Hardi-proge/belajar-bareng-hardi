@@ -43,7 +43,7 @@ Bonus: pantulkan Kancil di jamur merah untuk mengambil tiga bintang di setiap le
 Level terbuka satu per satu. Level pertama tiap dunia selalu terbuka, supaya anak yang lebih besar bisa mulai dari yang sesuai.
 
 ## Jeda dan simpan
-Tombol Jeda menghentikan permainan. Level yang sudah selesai dan bintangnya tersimpan otomatis di browser perangkat itu (localStorage), jadi bisa dilanjutkan lain waktu. Level yang ditinggalkan di tengah jalan diulang dari awal. Kemajuan hilang bila data browser dihapus, dan tidak berpindah ke perangkat lain.
+Tombol Jeda menghentikan permainan. Tombol Keluar di menu jeda kembali ke layar awal, dan Keluar di layar awal membuka Pulau Main. Level yang sudah selesai dan bintangnya tersimpan otomatis di browser perangkat itu (localStorage), jadi bisa dilanjutkan lain waktu. Level yang ditinggalkan di tengah jalan diulang dari awal. Kemajuan hilang bila data browser dihapus, dan tidak berpindah ke perangkat lain.
 
 ## Buku Hewan dan buah
 Berisi gambar dan penjelasan singkat 4 hewan dan 8 buah. Bisa dibuka dari layar judul atau layar jeda. Setiap level selesai, satu pengetahuan juga ditampilkan.

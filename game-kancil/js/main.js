@@ -250,7 +250,7 @@
     P.p.set(p.x + K.PESTA[3][0], 0, p.z + K.PESTA[3][1]); P.p.y = K.lantai(P.p.x, P.p.z); P.v.set(0, 0, 0); P.arah = 0; P.darat = true;
     $('hud').classList.add('mati'); $('menang').classList.remove('mati');
     [...$('menang-bintang').children].forEach((e, i) => e.classList.toggle('isi', i < n));
-    $('menang-judul').textContent = tamat ? 'Hebat, 100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
+    $('menang-judul').textContent = tamat ? '100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
     $('menang-teks').textContent = n === 3 ? 'Semua bintang ketemu. Hebat!' : `Bintang: ${n} dari 3. Coba pantul di jamur merah!`;
     // Satu pengetahuan singkat tentang hewan atau buah di level ini, bergantian tiap level
     const tokohLevel = ['kancil', ...MISI.map(m => m.teman)], buahLevel = [...new Set(MISI.flatMap(m => Object.keys(m.minta)))];
@@ -539,8 +539,14 @@
   document.addEventListener('visibilitychange', () => { kosongkan(); if (document.hidden) { jedakan(); K.suara.jeda(); } else if (layar === 'menang') K.suara.mulai(); });
 
   document.fonts?.load('800 128px Grandstander', '0123456789').then(() => peti.forEach(p => { if (p.angka !== null) { gambarAngka(p.kanvas, p.angka); p.tekstur.needsUpdate = true; } }), () => {});
-  $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main';
+  const tulisMain = () => { $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main'; }; tulisMain();
   ulang(kemajuan.terakhir); P.arah = .25; ukur(); langkah(.016); gerakKamera(0, true);
+  // Keluar dari level: kembali ke layar awal. Level yang belum selesai diulang dari awal nanti.
+  $('keluar').addEventListener('click', () => {
+    layar = 'judul'; kosongkan(); $('layar-jeda').classList.add('mati'); $('judul').classList.remove('mati'); ulang(kemajuan.terakhir); P.arah = .25; tulisMain(); langkah(.016); gerakKamera(0, true);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    try { screen.orientation.unlock(); } catch { /* tidak didukung */ }
+  });
   // Dipakai untuk pengujian otomatis: lihat README
   window.KANCIL = {
     langkah, mainkan, adegan, gambar: () => { render.shadowMap.needsUpdate = true; render.render(adegan, kamera); }, berhenti: () => { henti = true; },

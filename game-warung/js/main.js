@@ -264,7 +264,7 @@
   const gerakKamera = (dt, langsung) => {
     const rasio = innerWidth / innerHeight, tan = Math.tan(kamera.fov * Math.PI / 360), ayun = tenang ? 0 : Math.sin(t * .25); let ke, dari;
     if (layar === 'judul') { // dari depan warung; di layar lebar judul ada di kiri
-      const g = rasio > 1.1 ? 3.6 : 0, d = Math.max(12.5, 5 / tan / rasio); ke = V(g, g ? 3.5 : 3.9, 0); dari = V(g * .6 + ayun * .8, 4, -d);
+      const g = rasio > 1.1 ? 3.6 : 0, d = Math.max(g ? 15 : 12.5, 5 / tan / rasio); ke = V(g * 1.1, g ? 4.8 : 3.9, 0); dari = V(g * .6 + ayun * .8, 4, -d);
     } else if (layar === 'menang') {
       const d = Math.max(8.4, (tegak() ? 4.2 : 5.6) / tan / rasio + 2); ke = V(pesta && rasio > 1.1 ? -2.6 : 0, pesta ? 3.1 : 2.6, -1); dari = V(ke.x + ayun * .6, 4.4, d);
     } else { // jarak kamera disesuaikan supaya semua pilihan masuk layar
@@ -339,9 +339,15 @@
   // Kalau HP diputar, letak pilihan dan barang disusun lagi
   addEventListener('resize', () => { bagiPilihan(); terlihatDariDepan(); if (layar === 'main' && fase === 'pilih') { pajangan.clear(); pasangPajangan(); } });
 
-  $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main';
+  const tulisMain = () => { $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main'; }; tulisMain();
   siapkan(kemajuan.terakhir); document.fonts?.load('900 100px Grandstander', 'Rp0123').then(() => { K.buangTekstur(); K.papanBaru(); }, () => {});
   ukur(); langkah(.016); gerakKamera(0, true);
+  // Keluar dari level: kembali ke layar awal. Level yang belum selesai diulang dari awal nanti.
+  $('keluar').addEventListener('click', () => {
+    layar = 'judul'; sembunyi('layar-jeda'); tampil('judul'); siapkan(kemajuan.terakhir); tulisMain(); langkah(.016); gerakKamera(0, true);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    try { screen.orientation.unlock(); } catch { /* tidak didukung */ }
+  });
   // Dipakai untuk pengujian otomatis: lihat README
   window.WARUNG = {
     langkah, mainkan, tekan, adegan, render, gambar: () => { render.shadowMap.needsUpdate = true; render.render(adegan, kamera); }, berhenti: () => { henti = true; },
