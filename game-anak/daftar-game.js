@@ -39,4 +39,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal 10 daerah di Indonesia: rumah adat, makanan, hewan, alat musik, dan letaknya di peta. Ada 100 level.',
     simpanan: 'kereta-kemajuan',
   },
+  {
+    nama: 'Roket Tata Surya',
+    alamat: '../game-roket/',
+    gambar: 'gambar/pulau-roket.webp',
+    ajakan: 'Terbang dengan roket, ambil bintang, dan kunjungi planet.',
+    umur: '5 sampai 10 tahun',
+    belajar: 'Mengenal Matahari, delapan planet, Bulan, komet, dan asteroid: rupa, urutan, dan besarnya. Ada 100 level.',
+    simpanan: 'roket-kemajuan',
+  },
 ];
