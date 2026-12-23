@@ -12,6 +12,7 @@
     render = new THREE.WebGLRenderer({ canvas: $('layar'), antialias: true, alpha: true, powerPreference: 'high-performance' });
   } catch { $('gagal').hidden = false; $('gagal').parentNode.prepend($('gagal')); return; }
   render.shadowMap.enabled = true;
+  if (K.hemat) render.shadowMap.autoUpdate = false; // bayangan diperbarui dua bingkai sekali
   render.toneMapping = THREE.NeutralToneMapping;
   render.toneMappingExposure = 1.02;
 
@@ -32,7 +33,7 @@
   // ---------- Teman, buah, peti, bintang ----------
   const TOKOH = {}, UKURAN = { monyet: 1.2, gajah: 1.45, kura: 1.35 };
   for (const jenis of Object.keys(UKURAN)) { const t = TOKOH[jenis] = K.buatTeman(jenis); t.akar.scale.setScalar(UKURAN[jenis]); adegan.add(t.akar); }
-  const bahanBintang = new THREE.MeshStandardMaterial({ color: '#FFC629', roughness: .35, emissive: '#FFC629', emissiveIntensity: .4 });
+  const bahanBintang = K.bahanDasar({ color: '#FFC629', roughness: .35, emissive: '#FFC629', emissiveIntensity: .4 });
   const geoPeti = K.gabung([K.bagian(new THREE.BoxGeometry(1.1, .72, .9), '#c58448', [0, .4, 0]),
     ...[.14, .4, .66].map(y => K.bagian(new THREE.BoxGeometry(1.2, .19, 1), '#e2aa68', [0, y, 0])),
     ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => K.bagian(new THREE.BoxGeometry(.14, .84, .14), '#9c6335', [x * .56, .42, z * .46]))]);
@@ -98,6 +99,7 @@
     partikel.instanceColor.needsUpdate = true;
   };
   const gerakPartikel = (dt, t) => {
+    partikel.visible = daftarP.some(o => o.u > 0); if (!partikel.visible) return;
     daftarP.forEach((o, i) => {
       if (o.u > 0) { o.u -= dt; o.v.y -= o.g * dt; o.v.multiplyScalar(1 - dt * 1.2); o.p.addScaledVector(o.v, dt); }
       bantu.position.copy(o.p); bantu.rotation.set(t * 5 + i, t * 4 + i * 2, i); bantu.scale.setScalar(o.u > 0 ? o.s * Math.min(1, o.u / o.lama * 2) : 0);
@@ -172,7 +174,7 @@
   };
   const mainkan = l => {
     kemajuan.terakhir = l; simpan();
-    ulang(l); layar = 'main'; gerakKamera(0, true); kosongkan();
+    ulang(l); layar = 'main'; gerakKamera(0, true); kosongkan(); render.compile(adegan, kamera);
     ['judul', 'menang', 'peta', 'layar-jeda'].forEach(i => $(i).classList.add('mati')); $('hud').classList.remove('mati');
     $('petunjuk').textContent = l > 3 ? '' : matchMedia('(hover:hover) and (pointer:fine)').matches ? 'Jalan: tombol panah atau WASD. Lompat: spasi.' : 'Sentuh dan geser layar untuk berjalan';
     K.suara.mulai(); K.suara.main('klik'); mulaiMisi(0);
@@ -241,7 +243,7 @@
     P.p.set(p.x + K.PESTA[3][0], 0, p.z + K.PESTA[3][1]); P.p.y = K.lantai(P.p.x, P.p.z); P.v.set(0, 0, 0); P.arah = 0; P.darat = true;
     $('hud').classList.add('mati'); $('menang').classList.remove('mati');
     [...$('menang-bintang').children].forEach((e, i) => e.classList.toggle('isi', i < n));
-    $('menang-judul').textContent = tamat ? 'Hebat, 100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari level 1' : `Level ${level + 1}`;
+    $('menang-judul').textContent = tamat ? 'Hebat, 100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
     $('menang-teks').textContent = n === 3 ? 'Semua bintang ketemu. Hebat!' : `Bintang: ${n} dari 3. Coba pantul di jamur merah!`;
     // Satu pengetahuan singkat tentang hewan atau buah di level ini, bergantian tiap level
     const tokohLevel = ['kancil', ...MISI.map(m => m.teman)], buahLevel = [...new Set(MISI.flatMap(m => Object.keys(m.minta)))];
@@ -270,7 +272,7 @@
   });
   $('layar').addEventListener('pointermove', e => {
     if (e.pointerId !== stik.id) return;
-    let dx = e.clientX - stik.ax, dy = e.clientY - stik.ay; const d = Math.hypot(dx, dy), m = 48;
+    let dx = e.clientX - stik.ax, dy = e.clientY - stik.ay; const d = Math.hypot(dx, dy), m = K.hemat ? 58 : 48;
     if (d > m) { dx *= m / d; dy *= m / d; }
     stik.x = d < 7 ? 0 : dx / m; stik.y = d < 7 ? 0 : dy / m;
     $('stik').firstElementChild.style.translate = `${dx}px ${dy}px`;
@@ -438,7 +440,7 @@
     if (layar === 'judul') {
       const a = Math.sin(t * .22) * (tenang ? 0 : .22);
       const g = innerWidth >= 600 && innerWidth / innerHeight > 1.1 ? -1.5 : 0; // di layar lebar judul ada di kiri, Kancil di kanan
-      ke = P.p.clone().add(V(g, tegak ? 1.1 : 1.25, 0)); dari = P.p.clone().add(V(g + Math.sin(a) * 6, 1.9, Math.cos(a) * (tegak ? 6.2 : 5.4)));
+      ke = P.p.clone().add(V(g, tegak ? .55 : 1.25, 0)); dari = P.p.clone().add(V(g + Math.sin(a) * 6, 1.9, Math.cos(a) * (tegak ? 6.2 : 5.4)));
     } else if (layar === 'menang') {
       ke = P.p.clone().add(V(-1.4, tegak ? 1.2 : 1.7, -2.5)); dari = P.p.clone().add(V(-1.4 + Math.sin(t * .25) * 1.5, tegak ? 4 : 3.2, tegak ? 17 : 9.4));
     } else if (fokus) {
@@ -453,8 +455,9 @@
     const s = K.matahari.target.position; s.set(Math.round(lihat.x * 2) / 2, 0, Math.round(lihat.z * 2) / 2 - 2); K.matahari.position.copy(s).add(V(-13, 24, 11));
   };
 
-  let kembang = 0;
+  let kembang = 0, kelasMain = null;
   const langkah = dt => {
+    if (kelasMain !== (layar === 'main')) document.body.classList.toggle('main', kelasMain = layar === 'main');
     if (layar === 'peta' || layar === 'jeda' || layar === 'kamus') return;
     t += dt; diam += dt; K.waktu.value = t;
     if (layar === 'main') lamaMain += dt;
@@ -479,22 +482,39 @@
   };
 
   // ---------- Ukuran layar dan mutu gambar ----------
-  let mutu = Math.min(devicePixelRatio || 1, 2);
+  let mutu = Math.min(devicePixelRatio || 1, K.hemat ? 1.5 : 2);
   const ukur = () => {
     render.setPixelRatio(mutu); render.setSize(innerWidth, innerHeight, false);
     kamera.aspect = innerWidth / innerHeight; kamera.fov = kamera.aspect < .8 ? 58 : 45; kamera.updateProjectionMatrix();
   };
   addEventListener('resize', ukur);
-  let akhir = 0, jumlah = 0, total = 0, henti = false;
+  // Kalau gambar tersendat, mutu diturunkan setahap: resolusi dulu, lalu bayangan
+  const TAHAP = [() => { mutu = Math.min(mutu, 1.2); }, () => { mutu = Math.min(mutu, 1); }, () => { mutu = Math.min(mutu, .8); }, () => { K.matahari.castShadow = false; }];
+  let tahap = 0, akhir = 0, jumlah = 0, total = 0, henti = false, nomor = 0, sebelumnya = 0, siaSia = 0;
+  try { tahap = K.batas(localStorage.getItem('kancil-mutu') | 0, 0, TAHAP.length); } catch { /* abaikan */ }
+  for (let i = 0; i < tahap; i++) TAHAP[i]();
+  const nilaiKelancaran = nyata => {
+    if (layar !== 'main' || nyata > .25) { jumlah = total = 0; return; }
+    total += nyata;
+    if (++jumlah < 50) return;
+    const rata = total / jumlah; jumlah = total = 0;
+    if (sebelumnya) { // apakah penurunan terakhir menolong?
+      if (rata < sebelumnya * .93) { siaSia = 0; try { localStorage.setItem('kancil-mutu', tahap); } catch { /* abaikan */ } } else siaSia++;
+    }
+    sebelumnya = 0;
+    // Bila dua kali tidak menolong, penyebabnya bukan gambar (misalnya mode hemat baterai), jadi berhenti menurunkan
+    if (rata > 1 / 48 && tahap < TAHAP.length && siaSia < 2) { sebelumnya = rata; TAHAP[tahap++](); ukur(); }
+  };
   const bingkai = ms => {
     if (henti) return;
     requestAnimationFrame(bingkai);
     const nyata = (ms - akhir) / 1000; akhir = ms;
     if (nyata <= 0 || nyata > 1) return;
-    langkah(Math.min(nyata, .05)); render.render(adegan, kamera);
-    // Di perangkat lambat, resolusi diturunkan bertahap supaya tetap lancar
-    total += nyata;
-    if (++jumlah === 60) { if (total / 60 > 1 / 38 && mutu > .7) { mutu = Math.max(.7, mutu * .8); ukur(); } jumlah = total = 0; }
+    if (layar === 'peta' || layar === 'kamus') return; // tertutup penuh, tidak perlu digambar
+    langkah(Math.min(nyata, .05));
+    if (K.hemat && nomor++ % 2 === 0) render.shadowMap.needsUpdate = true;
+    render.render(adegan, kamera);
+    nilaiKelancaran(nyata);
   };
   document.addEventListener('visibilitychange', () => { kosongkan(); if (document.hidden) { jedakan(); K.suara.jeda(); } else if (layar === 'menang') K.suara.mulai(); });
 
@@ -503,7 +523,7 @@
   ulang(kemajuan.terakhir); P.arah = .25; ukur(); langkah(.016); gerakKamera(0, true);
   // Dipakai untuk pengujian otomatis: lihat README
   window.KANCIL = {
-    langkah, mainkan, gambar: () => render.render(adegan, kamera), berhenti: () => { henti = true; },
+    langkah, mainkan, adegan, gambar: () => { render.shadowMap.needsUpdate = true; render.render(adegan, kamera); }, berhenti: () => { henti = true; },
     status: () => ({ layar, level, misi, aktif, sibuk, lamaMain, x: P.p.x, y: P.p.y, z: P.p.z, darat: P.darat, ikut: ikut.map(b => b.jenis), bintang: bintang.filter(b => b.ambil).length,
       kunci: aktif && !lengkap() && MISI[misi].soal ? (q => q && [q.x, q.z])(peti.find(p => p.aktif && p.angka === MISI[misi].soal[MISI[misi].nomor].jawab)) : null, sasaran: sasaran && [sasaran.x, sasaran.z], buka: K.jembatan.map(j => j.buka), info: render.info.render })
   };

@@ -76,13 +76,14 @@
           #include <colorspace_fragment>
         }`
     }));
+    langit.renderOrder = 1; // digambar setelah pulau, supaya bagian yang tertutup dilewati
     adegan.add(langit);
     K.langit = langit;
 
     const hemi = new THREE.HemisphereLight(); adegan.add(hemi);
     const matahari = new THREE.DirectionalLight('#ffe2b0', 3.1);
     matahari.castShadow = true;
-    matahari.shadow.mapSize.set(2048, 2048);
+    matahari.shadow.mapSize.setScalar(K.hemat ? 1024 : 2048);
     Object.assign(matahari.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 70 });
     matahari.shadow.bias = -.0006; matahari.shadow.normalBias = .04; matahari.shadow.radius = 4;
     adegan.add(matahari, matahari.target);
@@ -90,7 +91,7 @@
 
     // Laut: makin dekat pulau makin muda, dengan buih yang bergerak
     const laut = new THREE.Mesh(new THREE.PlaneGeometry(320, 320).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-      transparent: true, fog: true,
+      transparent: true, fog: true, defines: K.hemat ? { HEMAT: 1 } : {},
       uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), uWaktu: K.waktu, ...warnaLaut },
       vertexShader: `varying vec3 vW;
         #include <fog_pars_vertex>
@@ -114,8 +115,10 @@
           float buih = smoothstep(.35, 0., abs(d - .55 - .3*sin(t*.9) - r1*.7)) * .95;
           buih = max(buih, smoothstep(.16, 0., abs(d - 1.9 - .4*sin(t*.9+1.) - r2*.9)) * .6);
           c = mix(c, vec3(1.), buih);
+          #ifndef HEMAT
           float kilau = smoothstep(.9, .97, n(p*2.6 + t*.5) * (.55 + .5*r2)) ;
           c += kilau * .8;
+          #endif
           gl_FragColor = vec4(c, clamp(mix(.55, .97, smoothstep(0., 3., d)) + buih, 0., 1.));
           #include <colorspace_fragment>
           #include <fog_fragment>
@@ -128,12 +131,12 @@
     const gumpal = [[0, 0, 0, 1.5], [1.6, -.2, .2, 1.1], [-1.5, -.25, 0, 1.15], [.5, .7, -.2, 1.1], [2.6, -.5, 0, .7], [-2.6, -.5, .1, .7]];
     const titik = []; for (let i = 0; i < 16; i++) titik.push([-60 + i * 8 + K.acak() * 5, 11 + K.acak() * 9, -35 - K.acak() * 75, 0, 1 + K.acak() * 1.3]);
     K.awan = K.banyak(K.gabung(gumpal.map(([x, y, z, r]) => K.bagian(K.bola(r, 18), '#ffffff', [x, y, z], [0, 0, 0], [1, .8, 1]))),
-      new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, emissive: '#cfe6ee', emissiveIntensity: .5, fog: false }), titik, adegan, false);
+      K.bahanDasar({ vertexColors: true, roughness: 1, emissive: '#cfe6ee', emissiveIntensity: .5, fog: false }), titik, adegan, false);
     const sayap = K.gabung([K.bagian(new THREE.CircleGeometry(.12, 12), '#fff', [.12, .06, 0], [0, 0, .6], [1.25, .85, 1]), K.bagian(new THREE.CircleGeometry(.085, 12), '#ffe9b8', [.085, -.07, 0], [0, 0, -.5], [1.1, .85, 1])]).rotateX(-Math.PI / 2);
     const badanKupu = K.gabung([K.bagian(K.kapsul(.018, .18), '#3a2420', [0, .02, 0], [Math.PI / 2, 0, 0])]);
     K.kupu = [];
     for (let i = 0; i < 9; i++) {
-      const g = new THREE.Group(), b = new THREE.MeshStandardMaterial({ vertexColors: true, color: ['#ff7a59', '#ffd34d', '#8f7bff'][i % 3], side: THREE.DoubleSide });
+      const g = new THREE.Group(), b = K.bahanDasar({ vertexColors: true, color: ['#ff7a59', '#ffd34d', '#8f7bff'][i % 3], side: THREE.DoubleSide });
       const a = new THREE.Mesh(sayap, b), c = new THREE.Group(); c.add(new THREE.Mesh(sayap, b)); c.scale.x = -1; g.add(a, c, new THREE.Mesh(badanKupu, K.bahanUmum)); adegan.add(g);
       K.kupu.push({ g, a, c, x: 0, z: 0, f: i * 2 });
     }
@@ -141,7 +144,7 @@
 
   // Tempat Kancil dan teman-temannya di pulau terakhir saat pesta
   K.PESTA = [[-3.4, -2.6], [0, -3.2], [4.6, -2.6], [1.9, .2]];
-  const bahanTanah = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 }), bahanBatu = K.bahan({ flatShading: true }), bahanRumput = K.bahan({ side: THREE.DoubleSide, roughness: 1 }, .55);
+  const bahanTanah = K.bahanDasar({ vertexColors: true, roughness: .95 }), bahanBatu = K.bahan({ flatShading: true }), bahanRumput = K.bahan({ side: THREE.DoubleSide, roughness: 1 }, .55);
   let wadah;
 
   // Membangun pulau untuk level yang sudah disusun (K.susunLevel), menggantikan yang lama
@@ -162,7 +165,7 @@
     // Tanah
     const [pasir, basah, rumput1, rumput2, tapak] = [T.pasir, T.basah, ...T.rumput, T.tapak].map(w => new THREE.Color(w));
     for (const p of K.pulau) {
-      const cincin = 64, ruas = 128, pos = [], warna = [], idx = [], c = new THREE.Color();
+      const cincin = K.hemat ? 46 : 64, ruas = K.hemat ? 92 : 128, pos = [], warna = [], idx = [], c = new THREE.Color();
       for (let i = 0; i <= cincin; i++) for (let j = 0; j <= ruas; j++) {
         const a = j / ruas * Math.PI * 2, d = i / cincin * (p.r + 6.5);
         const x = p.x + Math.cos(a) * d, z = p.z + Math.sin(a) * d, y = K.tanah(x, z);
@@ -221,19 +224,18 @@
       sebar(60, 1, .85, (x, z) => taruh(bunga, x, z, .8 + K.acak() * .6, 0));
       sebar(1500, .55, .84, (x, z) => taruh(rumput, x, z, .7 + K.acak() * .7, 0));
     }
-    K.banyak(K.gabung(batang), K.bahanDaun, palem, adegan);
-    K.banyak(K.gabung(daun), K.bahanDaun, palem, adegan);
+    K.banyakPerPulau(K.gabung(batang), K.bahanDaun, palem, adegan);
+    K.banyakPerPulau(K.gabung(daun), K.bahanDaun, palem, adegan);
 
-    const rimbun = (daftar, atas, bawah) => daftar.map(([x, y, z, r]) => K.bagian(new THREE.IcosahedronGeometry(r, 3), (a, b) => new THREE.Color(bawah).lerp(new THREE.Color(atas), b / r * .5 + .5), [x, y, z]));
-    K.banyak(K.gabung([K.bagian(K.tabung(.2, .32, 1.7, 12), '#96643b', [0, .85, 0]), K.bagian(K.kapsul(.1, .7), '#96643b', [.35, 1.6, 0], [0, 0, -.8]),
+    const rimbun = (daftar, atas, bawah) => daftar.map(([x, y, z, r]) => K.bagian(new THREE.IcosahedronGeometry(r, K.hemat ? 2 : 3), (a, b) => new THREE.Color(bawah).lerp(new THREE.Color(atas), b / r * .5 + .5), [x, y, z]));
+    K.banyakPerPulau(K.gabung([K.bagian(K.tabung(.2, .32, 1.7, 12), '#96643b', [0, .85, 0]), K.bagian(K.kapsul(.1, .7), '#96643b', [.35, 1.6, 0], [0, 0, -.8]),
       ...rimbun([[0, 2.7, 0, 1.15], [.95, 2.3, .2, .75], [-.85, 2.35, .3, .8], [.2, 2.4, -.8, .8], [.1, 3.5, .1, .75]], ...T.daun)]), K.bahanDaun, pohon, adegan);
-    K.banyak(K.gabung(rimbun([[0, .35, 0, .6], [.55, .25, .1, .42], [-.5, .28, .15, .45]], ...T.daun)), K.bahanDaun, semak, adegan);
+    K.banyakPerPulau(K.gabung(rimbun([[0, .35, 0, .6], [.55, .25, .1, .42], [-.5, .28, .15, .45]], ...T.daun)), K.bahanDaun, semak, adegan);
     const batuan = new THREE.IcosahedronGeometry(.6, 1);
-    K.banyak(K.gabung([K.bagian(batuan, '#aab4b0', [0, .2, 0], [.3, 0, .2], [1.1, .8, .9]), K.bagian(batuan, '#93a09e', [.6, .1, .25], [0, .8, 0], [.5, .45, .5])]), bahanBatu, batu, adegan);
-    const kelopak = [K.bagian(K.tabung(.015, .02, .34, 5), '#3c8f3f', [0, .17, 0]), K.bagian(K.bola(.055, 8), '#ffc629', [0, .37, 0])];
-    for (let i = 0; i < 5; i++) kelopak.push(K.bagian(K.bola(.08, 8), '#ffffff', [Math.cos(i * 1.257) * .1, .35, Math.sin(i * 1.257) * .1], [0, 0, 0], [1, .4, 1]));
-    const mBunga = K.banyak(K.gabung(kelopak), K.bahanDaun, bunga, adegan, false);
-    ['#ffffff', '#FF6FA3', '#FFC629', '#c9a2ff'].forEach((w, k) => { for (let i = k; i < bunga.length; i += 4) mBunga.setColorAt(i, new THREE.Color(w)); });
+    K.banyakPerPulau(K.gabung([K.bagian(batuan, '#aab4b0', [0, .2, 0], [.3, 0, .2], [1.1, .8, .9]), K.bagian(batuan, '#93a09e', [.6, .1, .25], [0, .8, 0], [.5, .45, .5])]), bahanBatu, batu, adegan);
+    const kelopak = [K.bagian(K.tabung(.015, .02, .34, 5), '#3c8f3f', [0, .17, 0]), K.bagian(new THREE.SphereGeometry(.055, 6, 4), '#ffc629', [0, .37, 0])];
+    for (let i = 0; i < 5; i++) kelopak.push(K.bagian(new THREE.SphereGeometry(.08, 6, 3), '#ffffff', [Math.cos(i * 1.257) * .1, .35, Math.sin(i * 1.257) * .1], [0, 0, 0], [1, .4, 1]));
+    K.banyakPerPulau(K.gabung(kelopak), K.bahanDaun, bunga, adegan, false, ['#ffffff', '#FF6FA3', '#FFC629', '#c9a2ff']);
 
     // Rumput: tiga helai per rumpun, normal ke atas supaya menyatu dengan tanah
     const helai = [];
@@ -242,7 +244,7 @@
       g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(6, 2));
       helai.push(K.bagian(g, (x, y) => y > .1 ? T.helai[0] : T.helai[1], [Math.cos(i * 1.7) * .09, 0, Math.sin(i * 1.7) * .09], [0, i * 1.7, 0]));
     }
-    K.banyak(K.gabung(helai), bahanRumput, rumput, adegan, false);
+    K.banyakPerPulau(K.gabung(helai), bahanRumput, rumput, adegan, false);
 
     // Jamur pantul
     const tutul = [[0, .98, 0, .2], [.5, .82, .2, .14], [-.42, .84, .32, .15], [.05, .82, -.52, .14], [-.3, .85, -.4, .1], [.25, .8, .56, .12]];

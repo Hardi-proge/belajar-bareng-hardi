@@ -2,6 +2,9 @@
 'use strict';
 const K = {}; // wadah bersama untuk semua berkas game
 
+// HP dan tablet memakai grafis hemat: bentuk dan cahaya lebih ringan, tampilannya hampir sama
+K.hemat = matchMedia('(pointer: coarse)').matches;
+
 K.acak = (benih => () => { // angka acak tetap, supaya pulau selalu sama
   benih = (benih + 0x6D2B79F5) | 0;
   let t = Math.imul(benih ^ (benih >>> 15), 1 | benih);
@@ -12,9 +15,10 @@ K.batas = (v, a, b) => Math.min(b, Math.max(a, v));
 K.halus = (a, b, v) => { v = K.batas((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 K.waktu = { value: 0 }; // jam bersama untuk angin dan air
 
-K.bola = (r = 1, n = 20) => new THREE.SphereGeometry(r, n, Math.round(n * .7));
+K.bola = (r = 1, n = 20) => { if (K.hemat && n > 9) n = Math.max(9, Math.round(n * .72)); return new THREE.SphereGeometry(r, n, Math.max(5, Math.round(n * .7))); };
 K.tabung = (a, b, t, n = 12) => new THREE.CylinderGeometry(a, b, t, n);
-K.kapsul = (r, t) => new THREE.CapsuleGeometry(r, t, 5, 12);
+K.kapsul = (r, t) => new THREE.CapsuleGeometry(r, t, K.hemat ? 3 : 5, K.hemat ? 9 : 12);
+K.bahanDasar = ({ roughness, ...o }) => K.hemat ? new THREE.MeshLambertMaterial(o) : new THREE.MeshStandardMaterial({ roughness, ...o });
 
 // Satu bagian model: bentuk + warna + letak. `warna` boleh berupa fungsi (x,y,z) -> warna.
 K.bagian = (geo, warna, pos = [0, 0, 0], putar = [0, 0, 0], skala = [1, 1, 1]) => {
@@ -34,7 +38,7 @@ K.gabung = daftar => THREE.mergeGeometries(daftar);
 
 // Bahan mirip mainan vinil: agak mengilap, dengan cahaya lembut di tepi.
 K.bahan = (opsi = {}, angin = 0) => {
-  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .62, ...opsi });
+  const m = K.bahanDasar({ vertexColors: true, roughness: .62, ...opsi });
   m.onBeforeCompile = s => {
     s.uniforms.uWaktu = K.waktu;
     s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -69,6 +73,20 @@ K.banyak = (geo, bahan, titik, induk, bayang = true) => {
   m.castShadow = bayang; m.receiveShadow = true; m.frustumCulled = false;
   induk.add(m);
   return m;
+};
+// Sama, tetapi dipisah per pulau supaya pulau yang tidak terlihat tidak ikut digambar
+K.banyakPerPulau = (geo, bahan, titik, induk, bayang = true, warna) => {
+  const bagian = K.pulau.map(() => []);
+  titik.forEach((q, i) => {
+    let k = 0; K.pulau.forEach((p, n) => { const a = K.pulau[k]; if (Math.hypot(q[0] - p.x, q[2] - p.z) < Math.hypot(q[0] - a.x, q[2] - a.z)) k = n; });
+    bagian[k].push([q, i]);
+  });
+  for (const isi of bagian) {
+    if (!isi.length) continue;
+    const m = K.banyak(geo, bahan, isi.map(([q]) => q), induk, bayang);
+    if (warna) isi.forEach(([, i], n) => m.setColorAt(n, new THREE.Color(warna[i % warna.length])));
+    m.computeBoundingSphere(); m.frustumCulled = true;
+  }
 };
 
 // ---------- Buah ----------
@@ -106,8 +124,9 @@ K.modelBuah = {
   },
   rambutan: () => {
     const b = [K.bagian(K.bola(1, 22), '#E5353F', undefined, undefined, [.33, .36, .33])];
-    for (let i = 0; i < 110; i++) {
-      const y = 1 - 2 * (i + .5) / 110, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r);
+    const n = K.hemat ? 70 : 110;
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r);
       const m = new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.clone().setY(y - .25).normalize())).setPosition(v.x * .33, v.y * .36, v.z * .33);
       b.push(K.bagian(new THREE.ConeGeometry(.026, .19, 5), (x, y) => y > .08 ? '#B9D65A' : '#E5353F', [0, .08, 0]).applyMatrix4(m));
     }
@@ -116,8 +135,9 @@ K.modelBuah = {
   },
   nanas: () => {
     const b = [K.bagian(K.bola(1, 22), '#E9A32B', [0, -.08, 0], undefined, [.3, .39, .3])];
-    for (let i = 0; i < 90; i++) { // sisik
-      const y = 1 - 2 * (i + .5) / 90, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+    const n = K.hemat ? 60 : 90;
+    for (let i = 0; i < n; i++) { // sisik
+      const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), a = i * 2.39996;
       b.push(K.bagian(new THREE.OctahedronGeometry(.062), i % 2 ? '#F6BE3B' : '#D98A22', [Math.cos(a) * r * .3, y * .39 - .08, Math.sin(a) * r * .3], [0, -a, 0], [.6, 1, 1]));
     }
     for (let i = 0; i < 16; i++) { // mahkota daun
@@ -136,8 +156,9 @@ K.modelBuah = {
   },
   durian: () => {
     const b = [K.bagian(K.bola(1, 20), '#8E9A35', undefined, undefined, [.34, .4, .34]), K.bagian(K.kapsul(.045, .16), '#7a5a2b', [0, .47, 0])];
-    for (let i = 0; i < 130; i++) {
-      const y = 1 - 2 * (i + .5) / 130, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r);
+    const n = K.hemat ? 85 : 130;
+    for (let i = 0; i < n; i++) {
+      const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), v = new THREE.Vector3(Math.cos(i * 2.39996) * r, y, Math.sin(i * 2.39996) * r);
       const m = new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v)).setPosition(v.x * .34, v.y * .4, v.z * .34);
       b.push(K.bagian(new THREE.ConeGeometry(.06, .12, 5), (x, q) => q > 0 ? '#D6D867' : '#93A03A', [0, .04, 0]).applyMatrix4(m));
     }

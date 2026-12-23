@@ -117,6 +117,41 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
 #fakta img{width:76px;height:76px;flex:none}#fakta>span{font-weight:600;font-size:17px;line-height:1.25}#fakta b{display:block;font-weight:800;color:#b93a27}
 #menang #fakta~.besar{margin-top:18px}
 @media(max-height:480px){#fakta{position:absolute;left:var(--kiri);bottom:var(--bawah);max-width:236px}#menang{align-items:flex-end}#menang h2,#menang-bintang{align-self:center}#menang #menang-teks{display:none}#menang .besar{font-size:26px}#menang .sedang{font-size:16px;padding:12px 15px 8px}#fakta img{width:50px;height:50px}#fakta>span{font-size:14px}}
+/* HP dan tablet: semua tombol dan ikon dibuat besar untuk jari anak */
+@media(pointer:coarse){
+  #lompat{width:148px;height:148px;right:calc(var(--kanan) + 2px);bottom:calc(var(--bawah) + 4px);font-size:21px;box-shadow:0 9px 0 var(--kuning-tua)}
+  #lompat svg{width:62%}
+  #jeda,#suara{width:76px;height:76px}#jeda{right:var(--kanan)}#jeda svg,#suara svg{width:62%}
+  body.main #suara{display:none}
+  #kiri{flex-direction:column;align-items:flex-start;gap:5px;height:auto!important}
+  #level{font-size:21px!important;padding:10px 15px 7px!important}
+  .b{width:38px!important;height:38px!important}
+  #kartu{padding:11px 20px 11px 11px}#kartu-teman{width:80px;height:80px}#kartu p{font-size:21px}#soal{font-size:42px!important}
+  #slot img{width:44px;height:44px}#bantu i{width:18px;height:18px}
+  #stik{width:160px;height:160px;margin:-80px}#stik i{width:74px;height:74px;margin:-37px}
+  .besar{font-size:clamp(36px,10vmin,50px)}
+  .sedang,#judul .baris .sedang{font-size:21px;padding:18px 22px 14px}
+  #judul .baris{flex-wrap:wrap}
+  #layar-jeda .sedang{font-size:22px}
+  .lembar header{padding-right:calc(var(--kanan) + 88px);min-height:96px}
+  .lembar h2{font-size:26px}
+  #daftar button{min-height:76px;font-size:29px}
+  #kamus-isi button{font-size:19px;padding:17px 16px 13px}
+  #kamus-isi p{font-size:19px}
+  #petunjuk{font-size:21px;bottom:calc(var(--bawah) + 176px)}
+}
+@media(pointer:coarse) and (orientation:portrait){
+  #judul,#menang{padding-top:calc(var(--atas) + 84px)}.besar{white-space:nowrap;padding:.5em .9em .4em;font-size:min(8.8vw,44px)}
+  #judul .baris{flex-wrap:nowrap}#judul .baris .sedang{font-size:min(4.9vw,21px);padding:18px 14px 14px}
+  #kartu{top:calc(var(--atas) + 92px)}#slot img{width:40px;height:40px}}
+@media(pointer:coarse) and (max-height:480px){
+  #lompat{width:124px;height:124px;font-size:18px}#jeda,#suara{width:66px;height:66px}
+  #kartu{padding:8px 16px 8px 9px}#kartu-teman{width:62px;height:62px}#kartu p{font-size:18px}#soal{font-size:32px!important}#slot img{width:34px;height:34px}
+  .besar{font-size:34px}.sedang,#judul .baris .sedang,#menang .sedang{font-size:19px;padding:14px 18px 10px}
+  #layar-jeda>div{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;max-width:620px}#layar-jeda h2,#layar-jeda p{grid-column:1/-1}#layar-jeda .sedang{font-size:19px;padding:14px 16px 10px}
+  .lembar header{min-height:82px}
+  #petunjuk{bottom:calc(var(--bawah) + 6px)}
+}
 @keyframes lonjak{40%{transform:scale(1.45) rotate(-9deg)}}
 @keyframes turun{from{transform:translate(-50%,-130%)}}
 @keyframes angka{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.15}40%,75%{opacity:1;scale:1}100%{opacity:0;scale:1.1}}
