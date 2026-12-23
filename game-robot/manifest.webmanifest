@@ -1,0 +1,18 @@
+{
+  "name": "Robot Penjelajah",
+  "short_name": "Robot Penjelajah",
+  "description": "Game 3D anak untuk belajar logika dan dasar coding.",
+  "lang": "id",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#cdeff0",
+  "theme_color": "#38c6b8",
+  "icons": [
+    { "src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

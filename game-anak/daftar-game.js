@@ -28,4 +28,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal uang rupiah, membayar dengan pas, menjumlah belanja, dan memberi kembalian. Ada 100 level.',
     simpanan: 'warung-kemajuan',
   },
+  {
+    nama: 'Robot Penjelajah',
+    alamat: '../game-robot/',
+    gambar: 'gambar/pulau-robot.webp',
+    ajakan: 'Susun perintah supaya robot sampai ke harta.',
+    umur: '5 sampai 10 tahun',
+    belajar: 'Berpikir runtut dan dasar coding: urutan, mencari kesalahan, pengulangan, membuat jurus, dan syarat. Ada 100 level.',
+    simpanan: 'robot-kemajuan',
+  },
 ];
