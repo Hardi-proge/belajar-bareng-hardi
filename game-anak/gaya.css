@@ -1,0 +1,41 @@
+@font-face{font-family:Grandstander;src:url(vendor/grandstander.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{--krem:#fff6e0;--tinta:#12404a;--koral:#d8402a;--koral-tua:#9c2b1a;--kuning:#ffc629;--laut:#27b9b8;--pasir:#ffe2a6;--tepi:max(20px,env(safe-area-inset-left),env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--pasir)}
+body{font:600 18px/1.5 Grandstander,'Trebuchet MS',sans-serif;color:var(--tinta)}
+a{color:inherit}
+a:focus-visible{outline:4px solid var(--tinta);outline-offset:4px;border-radius:24px}
+
+/* Langit dan cakrawala; laut mulai tepat di bawahnya */
+header{text-align:center;padding:max(28px,env(safe-area-inset-top)) var(--tepi) 24px;background:linear-gradient(#5cc6ee,#b5e9f2 78%,#eaf8ea)}
+h1{font-weight:900;font-size:clamp(54px,min(11vw,13vh),116px);line-height:1;letter-spacing:-.01em;color:var(--krem);-webkit-text-stroke:.17em var(--tinta);paint-order:stroke fill;transform:rotate(-2deg)}
+header p{font-weight:700;font-size:clamp(19px,2.4vw,26px);margin-top:8px}
+
+main{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:36px 28px;padding:4px var(--tepi) 90px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' fill='none' stroke='%23d9fff6' stroke-width='5' stroke-linecap='round' opacity='.2'%3E%3Cpath d='M40 60h34M250 34h22M330 128h44M120 170h26M214 226h36'/%3E%3C/svg%3E"),
+    linear-gradient(#7fdedb,var(--laut) 220px)}
+.game{width:min(350px,100%);text-align:center;text-decoration:none;display:block}
+.game img{display:block;width:100%;height:auto;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.game:first-child{width:min(620px,100%,max(420px,70vh))}
+a.game:hover img{transform:scale(1.03)}
+a.game:active img{transform:scale(.98)}
+.game h2{font-weight:900;font-size:27px;line-height:1.1;margin-top:2px}
+.game:first-child h2{font-size:clamp(31px,4.4vw,46px)}
+.game p{font-size:19px;line-height:1.35;margin:5px auto 0;max-width:26ch;text-wrap:balance}
+.game:first-child p{max-width:none}
+.tombol{display:inline-block;margin-top:14px;min-width:170px;font-weight:800;font-size:28px;line-height:1;color:#fff;background:var(--koral);padding:18px 32px 14px;border-radius:99px;box-shadow:0 7px 0 var(--koral-tua);transition:transform .08s,box-shadow .08s}
+.game:first-child .tombol{font-size:34px;min-width:230px}
+a.game:active .tombol{transform:translateY(5px);box-shadow:0 2px 0 var(--koral-tua)}
+.kosong img{width:78%;margin:0 auto}
+
+/* Pantai untuk orang tua */
+footer{position:relative;overflow-x:clip;background:var(--pasir);padding:26px var(--tepi) max(48px,env(safe-area-inset-bottom))}
+footer::before{content:"";position:absolute;left:-5%;right:-5%;top:-44px;height:90px;background:var(--pasir);border-radius:50%/100% 100% 0 0;box-shadow:0 -9px 0 #fff,0 -26px 0 #7fe5d6}
+footer div{position:relative;max-width:660px;margin:0 auto}
+footer h2{font-weight:900;font-size:30px;line-height:1.15;margin-bottom:10px}
+footer h3,dt{font-weight:800;font-size:20px;line-height:1.3;margin-top:20px}
+footer p,dd{font-weight:500}
+footer p:last-child{margin-top:20px}
+footer p:last-child a{display:inline-block;font-weight:700;padding:10px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
