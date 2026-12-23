@@ -23,6 +23,11 @@
   // Level pertama tiap dunia selalu terbuka, supaya anak yang lebih besar bisa mulai dari yang sesuai
   const terbuka = l => l <= kemajuan.buka || l % 10 === 1 || kemajuan.bintang[l] !== undefined;
 
+  // Piala: 10 level sebuah dunia selesai semua. Mahkota: 100 level selesai semua, lalu dipakai Kancil.
+  const selesai = d => Array.from({ length: 10 }, (_, i) => d * 10 + i + 1).filter(l => kemajuan.bintang[l] !== undefined).length;
+  const jumlahSelesai = () => DUNIA.reduce((a, _, d) => a + selesai(d), 0), dapatMahkota = () => jumlahSelesai() === JUMLAH_LEVEL;
+  perahu.mahkota.visible = dapatMahkota();
+
   // ---------- Partikel ----------
   const NP = 300, partikel = new THREE.InstancedMesh(new THREE.PlaneGeometry(.17, .17), K.bahanLengkung(new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), NP), daftarP = [], bantu = new THREE.Object3D();
   partikel.frustumCulled = false; adegan.add(partikel);
@@ -61,7 +66,7 @@
 
   // ---------- Tampilan ----------
   const SVG_BINTANG = '<svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>';
-  const ikon = k => `gambar/kata/${k}.webp`, tulisSuku = k => KATA[k];
+  const ikon = k => `gambar/kata/${k}.webp`, tulisSuku = k => KATA[k], gambarHadiah = n => `gambar/hadiah/${n}.webp`;
   const pesan = teks => { $('kartu-teks').textContent = teks; };
   const seru = teks => { const a = $('seru'); a.textContent = teks; a.style.setProperty('--n', Math.max(4, teks.length)); a.classList.remove('muncul'); void a.offsetWidth; a.classList.add('muncul'); };
   // Nama huruf untuk dibacakan
@@ -70,7 +75,7 @@
   // ---------- Keadaan ----------
   let layar = 'judul', fase = 'jalan', level = 1, L, jarak = 2.9, soalKe = 0, kepingKe = 0, t = 0, tugas = [], lamaMain = 0, salah = 0, pilihanKe = 0, laju = 0, lajuMaks = 9, pelan = 1, jumlahPilihan = 0;
   const X = { x: 0, z: 0, tuju: 0, v: 0 }; // letak perahu; `tuju` = x yang diinginkan kemudi
-  let jejak = [], rakit = [], apung = null, balokTerbang = [], bintang = [], benda = null, tujuan = null, ambilBintang = 0, buktiBantu = false, pameran = [];
+  let jejak = [], rakit = [], apung = null, balokTerbang = [], bintang = [], benda = null, tujuan = null, ambilBintang = 0, lanjutKe = 1, pesta = false, buktiBantu = false, pameran = [];
   const tepiX = () => (L.jalur - 1) / 2 * jarak + .5; // batas kiri dan kanan jalur perahu
   const nanti = (d, f) => tugas.push({ s: t + d, f });
   const soal = () => L.soal[soalKe], keping = () => soal().keping[kepingKe];
@@ -187,7 +192,7 @@
   };
 
   const bersihkan = () => {
-    tugas = []; lepasRakit(false); buangPilihan(); balokTerbang.forEach(b => adegan.remove(b.m)); balokTerbang = []; bintang.forEach(b => adegan.remove(b.m)); bintang = [];
+    pesta = false; perahu.akar.visible = true; tugas = []; lepasRakit(false); buangPilihan(); balokTerbang.forEach(b => adegan.remove(b.m)); balokTerbang = []; bintang.forEach(b => adegan.remove(b.m)); bintang = [];
     pameran.forEach(m => adegan.remove(m)); pameran = []; if (benda) pulau.remove(benda); benda = null; pulau.visible = false; tujuan = null;
   };
   const siapkan = l => {
@@ -208,21 +213,30 @@
   const sembunyi = (...id) => id.forEach(i => $(i).classList.add('mati')), tampil = id => $(id).classList.remove('mati');
   const mainkan = l => {
     kemajuan.terakhir = l; simpan(); siapkan(l); layar = 'main'; kemudi.clear();
-    sembunyi('judul', 'menang', 'peta', 'layar-jeda', 'album'); tampil('hud');
+    sembunyi('judul', 'menang', 'peta', 'layar-jeda', 'album', 'lemari'); tampil('hud');
     $('petunjuk').textContent = l > 3 ? '' : matchMedia('(hover:hover) and (pointer:fine)').matches ? 'Kemudi: tahan tombol panah kiri atau kanan' : 'Tahan panah untuk membelokkan perahu';
     K.suara.mulai(); K.suara.main('peluit'); mulaiSoal(0); gerakKamera(0, true); render.compile(adegan, kamera); document.activeElement?.blur();
   };
   const menang = () => {
-    layar = 'menang'; const tamat = level === JUMLAH_LEVEL, n = ambilBintang;
+    layar = 'menang'; const n = ambilBintang, d = Math.floor((level - 1) / 10), baru = kemajuan.bintang[level] === undefined;
     kemajuan.bintang[level] = Math.max(n, kemajuan.bintang[level] || 0); kemajuan.buka = Math.max(kemajuan.buka, Math.min(JUMLAH_LEVEL, level + 1)); kemajuan.terakhir = Math.min(JUMLAH_LEVEL, level + 1); simpan();
     sembunyi('hud'); tampil('menang'); $('seru').classList.remove('muncul');
     // Semua benda di level ini berjajar di peron
     pulau.remove(benda); benda = null; TEMAN.forEach((k, i) => { k.akar.visible = true; k.senang = true; k.akar.position.set([-3.6, -3.3, -4.4][i], .95, [-3.8, 4.8, 2.8][i]); });
-    pameran = [...new Set(L.soal.map(s => s.gambar))].map((g, i, d) => { const m = K.buatBenda(g, d.length > 4 ? 1.8 : 2.2); m.position.set(pulau.position.x - 1.6 - (d.length > 4 && i % 2 ? 1.6 : 0), d.length > 4 && i % 2 ? 1.4 : 2.1, pulau.position.z + (i - (d.length - 1) / 2) * (d.length > 4 ? 1.35 : 2.1)); m.rotation.y = -Math.PI / 2; adegan.add(m); return m; });
+    const piala = baru && selesai(d) === 10, mahkota = baru && dapatMahkota(), nama = K.TEMA[d].nama; perahu.mahkota.visible = dapatMahkota();
+    lanjutKe = level < JUMLAH_LEVEL ? level + 1 : Array.from({ length: JUMLAH_LEVEL }, (_, i) => i + 1).find(l => kemajuan.bintang[l] === undefined) || 1; // dari level 100, kembali ke level yang terlewat
+    if (piala) pameran = [K.buatPiala(d), ...(mahkota ? [K.buatMahkota()] : [])].map((m, i) => { m.position.set(pulau.position.x - 3.9, .95, pulau.position.z); m.userData = { u: 0, besar: i ? 1.2 : 1.1 }; adegan.add(m); return m; });
+    else pameran = [...new Set(L.soal.map(s => s.gambar))].map((g, i, d) => { const m = K.buatBenda(g, d.length > 4 ? 1.8 : 2.2); m.position.set(pulau.position.x - 1.6 - (d.length > 4 && i % 2 ? 1.6 : 0), d.length > 4 && i % 2 ? 1.4 : 2.1, pulau.position.z + (i - (d.length - 1) / 2) * (d.length > 4 ? 1.35 : 2.1)); m.rotation.y = -Math.PI / 2; adegan.add(m); return m; });
+    pesta = piala; $('menang').classList.toggle('piala', piala);
+    if (piala) { // kamera mendekat ke hadiah: perahu disembunyikan, teman berdiri di sampingnya
+      perahu.akar.visible = false; rakit.forEach(r => { r.akar.visible = false; }); TEMAN[2].akar.visible = false;
+      TEMAN[0].akar.position.set(-3.3, .95, -2.5); TEMAN[1].akar.position.set(mahkota ? -1.4 : -3, .95, mahkota ? 5.6 : 2.7);
+    }
     [...$('menang-bintang').children].forEach((e, i) => e.classList.toggle('isi', i < n));
-    $('menang-judul').textContent = tamat ? 'Hebat, 100 level tamat!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = tamat ? 'Main dari awal' : `Level ${level + 1}`;
-    $('kata-level').innerHTML = L.jenis === 'kalimat' ? L.soal.map(s => `<button data-u="${s.kata}">${s.kata}</button>`).join('') : L.soal.map(s => `<button data-u="${s.suku.join(', ')}. ${s.kata}"><img src="${ikon(s.gambar)}" alt="">${s.kata}</button>`).join('');
-    K.suara.main('hore'); K.suara.ucap(`Hore! Level ${level} selesai.`);
+    $('menang-judul').textContent = mahkota ? 'Kamu dapat mahkota!' : piala ? 'Kamu dapat piala!' : `Level ${level} selesai!`; $('lanjut-teks').textContent = level === JUMLAH_LEVEL && lanjutKe === 1 && dapatMahkota() ? 'Main dari awal' : `Level ${lanjutKe}`;
+    $('menang-piala').textContent = mahkota ? '100 level selesai semua. Kancil sekarang memakai mahkotamu!' : piala ? `10 level ${nama} selesai semua` : selesai(d) < 10 ? `Piala: ${selesai(d)} dari 10 level` : '';
+    $('kata-level').innerHTML = piala ? '<button data-lemari>Lihat lemari piala</button>' : L.jenis === 'kalimat' ? L.soal.map(s => `<button data-u="${s.kata}">${s.kata}</button>`).join('') : L.soal.map(s => `<button data-u="${s.suku.join(', ')}. ${s.kata}"><img src="${ikon(s.gambar)}" alt="">${s.kata}</button>`).join('');
+    K.suara.main(piala ? 'piala' : 'hore'); K.suara.ucap(mahkota ? 'Luar biasa! Seratus level selesai semua. Kamu dapat mahkota!' : piala ? `Selamat! Kamu dapat piala ${nama}.` : `Hore! Level ${level} selesai.`);
   };
 
   // ---------- Layar pilih level, album kata, jeda ----------
@@ -231,7 +245,7 @@
   const tutupLembar = () => { sembunyi(layar); layar = sebelum; tampil({ judul: 'judul', menang: 'menang', jeda: 'layar-jeda' }[layar]); K.suara.ucap(''); };
   const bukaPeta = () => {
     bukaLembar('peta');
-    $('daftar').innerHTML = K.TEMA.map((T, d) => `<section class="${T.malam ? 'malam' : ''}" style="--atas-dunia:${T.langit[0]};--rumput:${T.rumput[0]}"><h3>${T.nama}</h3><p>${DUNIA[d].belajar}</p><div>${Array.from({ length: 10 }, (_, i) => {
+    $('daftar').innerHTML = K.TEMA.map((T, d) => `<section class="${T.malam ? 'malam' : ''}" style="--atas-dunia:${T.langit[0]};--rumput:${T.rumput[0]}"><h3>${T.nama}${selesai(d) === 10 ? `<img src="${gambarHadiah(d + 1)}" alt=", piala didapat">` : ''}</h3><p>${DUNIA[d].belajar}</p><div>${Array.from({ length: 10 }, (_, i) => {
       const l = d * 10 + i + 1, n = kemajuan.bintang[l], buka = terbuka(l);
       return `<button data-l="${l}" ${buka ? '' : 'disabled'} class="${n !== undefined ? 'tamat' : l === kemajuan.buka ? 'kini' : ''}" aria-label="Level ${l}${buka ? n !== undefined ? `, ${n} bintang` : '' : ', terkunci'}">${l}<span>${buka ? n !== undefined ? '\u2605'.repeat(n) + '\u2606'.repeat(3 - n) : '' : '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3h1v9H6v-9zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>'}</span></button>`;
     }).join('')}</div></section>`).join('');
@@ -242,6 +256,12 @@
     $('album-jumlah').textContent = ada === semua.length ? `Semua ${ada} kata sudah kamu temukan. Hebat!` : `${ada} dari ${semua.length} kata sudah kamu temukan. Eja katanya di game untuk membuka gambarnya.`;
     $('album-isi').innerHTML = semua.map(k => kemajuan.kata.includes(k) ? `<button data-u="${KATA[k].split('-').join(', ')}. ${k}" aria-label="${k}"><img src="${ikon(k)}" alt=""><b>${k}</b><span>${tulisSuku(k)}</span></button>` : `<div><img class="rahasia" src="${ikon(k)}" alt=""><b>?</b><span>${besar(k[0])}...</span></div>`).join('');
     $('album-gulir').scrollTop = 0;
+  };
+  const bukaLemari = () => {
+    bukaLembar('lemari'); const semua = jumlahSelesai(), kotak = (g, ada, nama, teks, kelas = '') => `<div class="${ada ? 'ada' : ''} ${kelas}"><img src="${gambarHadiah(g)}" alt=""><p><b>${nama}</b><span>${teks}</span></p></div>`;
+    $('lemari-isi').innerHTML = kotak('mahkota', dapatMahkota(), 'Mahkota Kancil', dapatMahkota() ? '100 level selesai semua!' : `Selesaikan semua level: ${semua} dari ${JUMLAH_LEVEL}`, 'mahkota')
+      + K.TEMA.map((T, d) => kotak(d + 1, selesai(d) === 10, T.nama, selesai(d) === 10 ? 'Tamat!' : `${selesai(d)} dari 10 level`)).join('');
+    $('lemari-gulir').scrollTop = 0;
   };
   const jedakan = () => {
     if (layar !== 'main') return;
@@ -256,7 +276,7 @@
   const lonceng = () => { if (layar === 'main') K.suara.main('lonceng'); };
   const TOMBOL = { ArrowLeft: -1, KeyA: -1, ArrowRight: 1, KeyD: 1 };
   addEventListener('keydown', e => {
-    if (e.code === 'Escape') { if (layar === 'peta' || layar === 'album') tutupLembar(); else if (layar === 'main') jedakan(); else if (layar === 'jeda') teruskan(); return; }
+    if (e.code === 'Escape') { if (['peta', 'album', 'lemari'].includes(layar)) tutupLembar(); else if (layar === 'main') jedakan(); else if (layar === 'jeda') teruskan(); return; }
     if (layar !== 'main' || e.repeat) return;
     if (TOMBOL[e.code]) { tahan(TOMBOL[e.code]); e.preventDefault(); }
     if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') { lonceng(); e.preventDefault(); }
@@ -275,13 +295,13 @@
   ['pointerup', 'pointercancel'].forEach(n => $('layar').addEventListener(n, () => { usap = null; }));
   addEventListener('contextmenu', e => { if (e.target === $('layar') || e.target.closest?.('#hud')) e.preventDefault(); });
   ['main', 'lanjut', 'lagi', 'teruskan', 'ulangi', 'daftar'].forEach(i => $(i).addEventListener('click', e => { if (i !== 'daftar' || e.target.closest('button')) mendatar(); }));
-  $('main').addEventListener('click', () => mainkan(level)); $('lanjut').addEventListener('click', () => mainkan(level === JUMLAH_LEVEL ? 1 : level + 1)); $('lagi').addEventListener('click', () => mainkan(level)); $('ulangi').addEventListener('click', () => mainkan(level));
+  $('main').addEventListener('click', () => mainkan(level)); $('lanjut').addEventListener('click', () => mainkan(lanjutKe)); $('lagi').addEventListener('click', () => mainkan(level)); $('ulangi').addEventListener('click', () => mainkan(level));
   $('jeda').addEventListener('click', jedakan); $('teruskan').addEventListener('click', teruskan);
   $('kartu').addEventListener('click', () => { if (fase !== 'pulau') K.suara.ucap(ajakan()[1]); });
-  ['pilih', 'pilih2', 'pilih3'].forEach(i => $(i).addEventListener('click', bukaPeta)); ['buka-album', 'buka-album2'].forEach(i => $(i).addEventListener('click', bukaAlbum));
-  ['peta-kembali', 'album-kembali'].forEach(i => $(i).addEventListener('click', tutupLembar));
+  ['pilih', 'pilih2', 'pilih3'].forEach(i => $(i).addEventListener('click', bukaPeta)); ['buka-album', 'buka-album2'].forEach(i => $(i).addEventListener('click', bukaAlbum)); ['buka-lemari', 'buka-lemari2'].forEach(i => $(i).addEventListener('click', bukaLemari));
+  ['peta-kembali', 'album-kembali', 'lemari-kembali'].forEach(i => $(i).addEventListener('click', tutupLembar));
   $('daftar').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) mainkan(+b.dataset.l); });
-  ['album-isi', 'kata-level'].forEach(i => $(i).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { K.suara.siap(); K.suara.main('klik'); K.suara.ucap(b.dataset.u); } }));
+  ['album-isi', 'kata-level'].forEach(i => $(i).addEventListener('click', e => { const b = e.target.closest('button'); if (b && 'lemari' in b.dataset) bukaLemari(); else if (b) { K.suara.siap(); K.suara.main('klik'); K.suara.ucap(b.dataset.u); } }));
   const gambarSuara = () => { $('suara').classList.toggle('senyap', K.suara.senyap); $('suara').setAttribute('aria-label', K.suara.senyap ? 'Nyalakan suara' : 'Matikan suara'); };
   $('suara').addEventListener('click', () => { K.suara.ganti(); gambarSuara(); $('suara').blur(); }); gambarSuara();
 
@@ -292,6 +312,9 @@
     if (layar === 'judul') {
       const a = Math.sin(t * .2) * (tenang ? 0 : .12), g = rasio > 1.1 ? 1 : 0; // di layar lebar judul ada di kiri, perahu di kanan
       ke = V(X.x + 2.9 * g, tegak ? 1.6 : 1.5, X.z + (tegak ? .5 : 1)); dari = V(X.x - (tegak ? 4.6 : 5) - a * 6, tegak ? 3 : 2.9, X.z - (tegak ? 13 : 8.6));
+    } else if (pesta) { // layar lebar: tulisan di kiri, hadiah di kanan
+      const dua = pameran.length > 1, d = Math.max(tegak ? (dua ? 13 : 9) : 8, tegak ? 0 : (dua ? 7.4 : 6.2) / Math.tan(kamera.fov * Math.PI / 360) / rasio), z = pulau.position.z - (rasio > 1.1 ? (dua ? 1.7 : 2.9) : 0), x = pulau.position.x - 3.9;
+      ke = V(x, tegak ? (dua ? 3.3 : 2) : 2.5, z); dari = V(x - d, tegak ? 3.6 : 3, z + (tenang ? 0 : Math.sin(t * .3) * .4)); cepat = 3;
     } else if (layar === 'menang' || fase === 'pulau') {
       const p = (pulau.userData.panjang || 12) + 1.5, z = pulau.position.z, d = Math.max(tegak ? 15 : 11, p / 2 / Math.tan(kamera.fov * Math.PI / 360) / rasio + 1);
       ke = V(X.x + 2, tegak ? 2.2 : layar === 'menang' ? 2.1 : 2.7, z); dari = V(X.x - d, 3.6 + d * .13, z + (tenang ? 0 : Math.sin(t * .3) * 1.2)); cepat = 3;
@@ -343,7 +366,9 @@
     if (pulau.visible) {
       TEMAN.forEach((k, i) => { if (k.akar.visible) k.gerak(t + i, k.senang); });
       if (benda?.visible) { const u = benda.userData.u = Math.min(1, benda.userData.u + dt * 1.6); benda.scale.setScalar(u < 1 ? Math.max(.001, 1 - Math.pow(1 - u, 3) * Math.cos(u * 9)) : 1); benda.rotation.y = -Math.PI / 2 + Math.sin(t * 1.6) * .35; benda.position.y = 2.1 + Math.abs(Math.sin(t * 3)) * .18; }
-      pameran.forEach((m, i) => { m.rotation.y = -Math.PI / 2 + Math.sin(t * 1.5 + i) * .35; });
+      pameran.forEach((m, i) => {
+        if (m.userData.besar) { const u = m.userData.u = Math.min(1, m.userData.u + dt * 1.1); m.scale.setScalar(m.userData.besar * Math.max(.001, 1 - Math.pow(1 - u, 3) * Math.cos(u * 9))); m.rotation.y = -Math.PI / 2 + Math.sin(t * 1.1 + i) * .6 + (1 - u) * 6; const lebar = innerWidth > innerHeight * 1.1; if (i) { m.position.y = (lebar ? 1.7 : 4.8) + Math.sin(t * 2) * .12; m.position.z = pulau.position.z + (lebar ? 3 : 0); } return; }
+        m.rotation.y = -Math.PI / 2 + Math.sin(t * 1.5 + i) * .35; });
       if (fase !== 'pulau' && fase !== 'menuju' && pulau.position.z > X.z + 40) { pulau.visible = false; if (benda) { pulau.remove(benda); benda = null; } }
     }
     if (layar === 'menang' && (kembang -= dt) < 0) {
@@ -380,7 +405,7 @@
     if (henti) return; requestAnimationFrame(bingkai);
     if (K.hemat) { ukurLayar(ms); if (++urutan % pembagi) return; }
     const nyata = (ms - akhir) / 1000; akhir = ms;
-    if (nyata <= 0 || nyata > 1 || layar === 'peta' || layar === 'album') return;
+    if (nyata <= 0 || nyata > 1 || ['peta', 'album', 'lemari'].includes(layar)) return;
     langkah(Math.min(nyata, .05)); if (K.hemat && nomor++ % 2 === 0) render.shadowMap.needsUpdate = true;
     render.render(adegan, kamera); nilaiKelancaran(nyata);
   };

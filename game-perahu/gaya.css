@@ -162,3 +162,21 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
 @media(orientation:portrait){#lonceng{top:auto!important;bottom:calc(var(--bawah) + 170px)}}
 @media(orientation:portrait){#lonceng{top:auto!important;bottom:calc(var(--bawah) + 170px)}}
 @media(max-height:480px) and (orientation:landscape){#menang-bintang{position:absolute;left:var(--kiri);top:var(--atas)}#menang .b{width:46px!important;height:46px!important;margin:0 1px}}
+
+/* Piala dan mahkota */
+#menang-piala{font-weight:700;font-size:19px;line-height:1.2;background:var(--krem);padding:9px 18px 6px;border-radius:99px;margin-top:8px;text-wrap:balance}#menang-piala:empty{display:none}
+#daftar h3 img{width:42px;height:42px;margin:-16px 0 -8px 8px;vertical-align:middle}
+#lemari-kembali{background:var(--kuning);box-shadow:0 5px 0 var(--kuning-tua)}
+#lemari{background:#f7d9a0}#lemari header{background:var(--krem)}
+#lemari-gulir{padding:18px max(16px,calc(50vw - 560px)) 32px}
+#lemari-isi{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:16px 14px;text-align:center}
+#lemari-isi>div{display:flex;flex-direction:column;align-items:center;border-radius:26px;padding:12px 8px 14px;background:rgba(255,246,224,.5)}
+#lemari-isi>.ada{background:var(--krem);box-shadow:0 5px 0 #d9b56c}
+#lemari-isi>.mahkota{grid-column:1/-1;flex-direction:row;justify-content:center;gap:18px;text-align:left}
+#lemari-isi img{width:128px;height:128px}#lemari-isi>:not(.ada) img{filter:brightness(0);opacity:.2}
+#lemari-isi b{display:block;font-weight:800;font-size:21px;line-height:1.15}#lemari-isi span{font-weight:600;font-size:17px;line-height:1.25}
+@media(max-height:480px) and (orientation:landscape){#menang:not(.piala) #menang-piala{position:absolute;left:var(--kiri);top:calc(var(--atas) + 54px);margin:0;font-size:16px;padding:7px 14px 4px}}
+#menang.piala #menang-bintang{display:none}
+@media(min-aspect-ratio:11/10){#menang.piala{align-items:flex-start;text-align:left;padding-left:max(4vw,var(--kiri))}#menang.piala h2{max-width:46vw;font-size:min(7vw,15vh,84px)}#menang.piala #menang-piala{max-width:35vw;border-radius:22px;margin-top:14px}#menang.piala #kata-level{justify-content:flex-start}}
+@media(pointer:coarse) and (max-height:480px){#layar-jeda #teruskan{grid-column:1/-1;justify-self:center}#layar-jeda>div{gap:9px 14px}}
+@media(pointer:coarse) and (orientation:portrait){#judul .baris .sedang{font-size:min(4.6vw,21px);padding:18px 12px 14px}}

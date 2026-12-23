@@ -31,6 +31,7 @@ K.suara = (() => {
     hitung: (s, n = 0) => { nada(N(5 + n), s, .5, .26); nada(N(10 + n), s, .4, .1, 'sine'); },
     bintang: s => [10, 12, 14, 17].forEach((n, i) => nada(N(n), s + i * .07, .5, .15, 'sine')),
     hore: s => [5, 7, 8, 10, 8, 10, 12].forEach((n, i) => { nada(N(n), s + i * .12, .5, .2); nada(N(n - 5), s + i * .12, .4, .1); }),
+    piala: s => [[5, 0], [5, .14], [5, .28], [8, .42], [7, .7], [8, .84], [10, 1]].forEach(([n, d]) => { const l = d === 1 ? 1.3 : .3; [0, -3, -5].forEach(q => nada(N(n + q), s + d, l, .13)); nada(N(n + 5), s + d, l, .06, 'sine'); }),
     letus: s => nada(700, s, .3, .1, 'sine', induk, 90),
     lonceng: s => [0, .22, .44].forEach(d => { nada(1568, s + d, .6, .16, 'sine'); nada(2350, s + d, .35, .07, 'sine'); }),
     peluit: s => [[0, .16], [.22, .55]].forEach(([d, l]) => [262, 330, 392].forEach(f => { nada(f, s + d, l, .09, 'triangle'); nada(f * 1.006, s + d, l, .05, 'sawtooth'); })),

@@ -50,7 +50,8 @@
     ], badan);
     const bendera = K.sendi(badan, 0, 1.8, 1.3); K.jala([B(new THREE.BoxGeometry(.03, .2, .66), '#E5353F', [0, .1, -.35]), B(new THREE.BoxGeometry(.03, .2, .66), '#ffffff', [0, -.1, -.35])], bendera);
     const kancil = K.buatKancil(); kancil.akar.scale.setScalar(.95); kancil.akar.position.set(0, .45, -.35); badan.add(kancil.akar);
-    return { akar, badan, gerak(t, laju, belok, senang) {
+    const mahkota = K.buatMahkota(); mahkota.scale.setScalar(.3); mahkota.position.set(0, .4, -.02); mahkota.visible = false; kancil.kepala.add(mahkota); // dipakai setelah 100 level tamat
+    return { akar, badan, mahkota, gerak(t, laju, belok, senang) {
       badan.position.y = Math.sin(t * 2.1) * .07; badan.rotation.set(-.05 * Math.min(1, laju / 8) + Math.sin(t * 1.7) * .035, 0, Math.sin(t * 1.3) * .035 - belok * .16);
       bendera.rotation.y = Math.sin(t * 7) * .25; kancil.gerak(t, { laju: 0, senang });
     } };

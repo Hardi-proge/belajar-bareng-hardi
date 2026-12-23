@@ -17,6 +17,8 @@ Buka `game-perahu/index.html` di browser (klik dua kali juga bisa), atau lewat G
 
 Bonus: tiga bintang di setiap level. Kata yang sudah dieja masuk ke Album kata.
 
+Hadiah: 10 level sebuah dunia selesai semua mendapat piala dunia itu, dan 100 level selesai semua mendapat mahkota yang lalu dipakai Kancil. Semuanya tersimpan di Lemari piala.
+
 ## 100 level
 | Level | Dunia | Yang dipelajari |
 |---|---|---|
@@ -42,6 +44,7 @@ Level terbuka satu per satu. Level pertama tiap dunia selalu terbuka. Kemajuan t
 - `js/kata.js`: kata, kalimat, dan susunan 100 level
 - `js/bentuk.js`: alat penyusun model
 - `js/benda.js`: model 3D untuk setiap kata
+- `js/hadiah.js`: 10 piala dan mahkota (gambarnya di `gambar/hadiah/`, WebP 256 x 256)
 - `js/perahu.js`: perahu, rakit, balok huruf, huruf mengapung
 - `js/dunia.js`: 10 pemandangan laut dan pulau tujuan
 - `js/tokoh.js`: Kancil, Monyet, Gajah, Kura-kura

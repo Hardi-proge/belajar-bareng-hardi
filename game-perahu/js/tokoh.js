@@ -63,7 +63,7 @@
       return g;
     });
     return {
-      akar,
+      akar, kepala,
       gerak(t, { laju = 0, udara = false, senang = false }) {
         const a = t * 14, k = Math.min(1, laju / 5);
         kaki.forEach((g, i) => { g.rotation.x = udara ? (i < 2 ? -.95 : .85) : Math.sin(a + (i === 0 || i === 3 ? 0 : Math.PI)) * .8 * k; });

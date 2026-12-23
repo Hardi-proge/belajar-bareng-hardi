@@ -39,13 +39,14 @@
 <main id="judul">
   <h1><span>Perahu</span> <span>Huruf</span></h1>
   <button id="main" class="besar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span id="main-teks">Main</span></button>
-  <div class="baris"><button id="pilih" class="sedang">Pilih level</button> <button id="buka-album" class="sedang">Album kata</button></div>
+  <div class="baris"><button id="pilih" class="sedang">Pilih level</button> <button id="buka-album" class="sedang">Album kata</button> <button id="buka-lemari" class="sedang">Piala</button></div>
   <a href="../game-anak/index.html">Game lainnya</a>
 </main>
 
 <section id="menang" class="mati" aria-label="Kamu menang">
   <h2 id="menang-judul"></h2>
   <div id="menang-bintang"></div>
+  <p id="menang-piala"></p>
   <div id="kata-level"></div>
   <div id="menang-tombol">
     <button id="lagi" class="sedang">Main lagi</button>
@@ -62,12 +63,18 @@
     <button id="ulangi" class="sedang">Ulangi level</button>
     <button id="pilih3" class="sedang">Pilih level</button>
     <button id="buka-album2" class="sedang">Album kata</button>
+    <button id="buka-lemari2" class="sedang">Lemari piala</button>
   </div>
 </section>
 
 <section id="album" class="mati lembar" aria-label="Album kata">
   <header><h2>Album kata</h2><button id="album-kembali" class="sedang">Kembali</button></header>
   <div id="album-gulir" class="gulir"><p id="album-jumlah"></p><div id="album-isi"></div></div>
+</section>
+
+<section id="lemari" class="mati lembar" aria-label="Lemari piala">
+  <header><h2>Lemari piala</h2><button id="lemari-kembali" class="sedang">Kembali</button></header>
+  <div id="lemari-gulir" class="gulir"><div id="lemari-isi"></div></div>
 </section>
 
 <section id="peta" class="mati lembar" aria-label="Pilih level">
@@ -85,6 +92,7 @@
 <script src="js/tokoh.js"></script>
 <script src="js/perahu.js"></script>
 <script src="js/benda.js"></script>
+<script src="js/hadiah.js"></script>
 <script src="js/dunia.js"></script>
 <script src="js/suara.js"></script>
 <script src="js/main.js"></script>
