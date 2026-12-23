@@ -1,0 +1,13 @@
+// Daftar semua game. Untuk menambah game, salin satu blok { ... }, lalu ubah isinya.
+// Urutan di sini adalah urutan di halaman. Game yang terakhir dimainkan otomatis pindah ke depan.
+window.DAFTAR_GAME = [
+  {
+    nama: 'Kancil Panen Buah',
+    alamat: '../game-kancil/',
+    gambar: 'gambar/pulau-kancil.webp',        // gambar pulau, latar tembus pandang, ukuran 1400 x 980
+    ajakan: 'Bantu Kancil memetik buah sambil berhitung.',
+    umur: '4 sampai 8 tahun',
+    belajar: 'Berhitung sampai 100, tambah, kurang, dan mengenal hewan dan buah. Ada 100 level.',
+    simpanan: 'kancil-kemajuan',               // boleh dikosongkan kalau gamenya tidak menyimpan level
+  },
+];
