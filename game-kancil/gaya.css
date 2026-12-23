@@ -66,9 +66,8 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
 #judul .besar{margin-top:auto}
 #judul .baris{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 10px;justify-content:center}
 #menang .sedang{margin-top:20px}
-#judul a{margin-top:22px;color:var(--tinta);font-weight:600;font-size:16px;background:rgba(255,246,224,.85);padding:9px 16px 6px;border-radius:99px;text-decoration:none}
 @media(min-width:760px) and (max-width:1100px) and (min-aspect-ratio:11/10){#kiri{flex-direction:column;align-items:flex-start}}
-@media(max-height:480px){#judul .baris{margin-top:14px}#judul a{display:none}#menang .sedang{margin-top:12px}#menang .b{width:44px;height:44px;margin:4px 2px}#menang h2{font-size:40px}#soal{font-size:26px!important}}
+@media(max-height:480px){#judul .baris{margin-top:14px}#menang .sedang{margin-top:12px}#menang .b{width:44px;height:44px;margin:4px 2px}#menang h2{font-size:40px}#soal{font-size:26px!important}}
 @media(min-width:600px) and (min-aspect-ratio:11/10){
   #judul{align-items:flex-start;text-align:left;padding-left:max(5vw,env(safe-area-inset-left))}
   #judul h1{font-size:min(10vw,21vh,150px)}
@@ -145,7 +144,7 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
   #petunjuk{font-size:21px;bottom:calc(var(--bawah) + 176px)}
 }
 @media(pointer:coarse) and (orientation:portrait){
-  #judul,#menang{padding-top:calc(var(--atas) + 84px)}.besar{white-space:nowrap;padding:.5em .9em .4em;font-size:min(8.8vw,44px)}
+  #judul,#menang{padding-top:calc(var(--atas) + 104px)}.besar{white-space:nowrap;padding:.5em .9em .4em;font-size:min(8.8vw,44px)}
   #judul .baris{flex-wrap:nowrap}#judul .baris .sedang{font-size:min(4.9vw,21px);padding:18px 14px 14px}
   #kartu{top:calc(var(--atas) + 92px)}#slot img{width:40px;height:40px}}
 @media(pointer:coarse) and (max-height:480px){
@@ -160,3 +159,13 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
 @keyframes turun{from{transform:translate(-50%,-130%)}}
 @keyframes angka{0%{opacity:0;scale:.3}25%{opacity:1;scale:1.15}40%,75%{opacity:1;scale:1}100%{opacity:0;scale:1.1}}
 @media(prefers-reduced-motion:reduce){#kartu.baru,.b.isi,#slot img.isi{animation:none}}
+
+/* Keluar: dari menu jeda ke layar awal, dari layar awal ke Pulau Main */
+#keluar-game{position:fixed;top:var(--atas);right:calc(var(--kanan) + 62px);height:52px;display:flex;align-items:center;gap:7px;padding:4px 18px 0 14px;border-radius:99px;background:var(--krem);box-shadow:0 4px 0 #d9c79a;color:var(--tinta);font-weight:700;font-size:19px;line-height:1;text-decoration:none}
+#keluar-game:active{transform:translateY(3px);box-shadow:0 1px 0 #d9c79a}
+#keluar-game svg{width:26px;height:26px;margin-top:-4px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+body.main #keluar-game,body:has(#layar-jeda:not(.mati)) #keluar-game{display:none}
+#layar-jeda #keluar{background:none;box-shadow:inset 0 0 0 3px var(--koral);color:var(--koral-tua)}
+@media(pointer:coarse){#keluar-game{height:76px;right:calc(var(--kanan) + 88px);font-size:22px;padding:4px 22px 0 18px}#keluar-game svg{width:32px;height:32px}}
+@media(pointer:coarse) and (max-height:480px){#keluar-game{height:66px;right:calc(var(--kanan) + 78px)}#layar-jeda #teruskan{grid-column:1/-1;justify-self:center}#layar-jeda>div{gap:9px 14px}}
+@media(max-height:480px){body:has(#menang:not(.mati)) #keluar-game{width:66px;padding:4px 0 0 2px;justify-content:center;gap:0;font-size:0}} /* layar menang di HP: ikon saja, supaya judulnya lega */

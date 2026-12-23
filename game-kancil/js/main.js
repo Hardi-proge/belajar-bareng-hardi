@@ -539,8 +539,14 @@
   document.addEventListener('visibilitychange', () => { kosongkan(); if (document.hidden) { jedakan(); K.suara.jeda(); } else if (layar === 'menang') K.suara.mulai(); });
 
   document.fonts?.load('800 128px Grandstander', '0123456789').then(() => peti.forEach(p => { if (p.angka !== null) { gambarAngka(p.kanvas, p.angka); p.tekstur.needsUpdate = true; } }), () => {});
-  $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main';
+  const tulisMain = () => { $('main-teks').textContent = kemajuan.terakhir > 1 ? `Main level ${kemajuan.terakhir}` : 'Main'; }; tulisMain();
   ulang(kemajuan.terakhir); P.arah = .25; ukur(); langkah(.016); gerakKamera(0, true);
+  // Keluar dari level: kembali ke layar awal. Level yang belum selesai diulang dari awal nanti.
+  $('keluar').addEventListener('click', () => {
+    layar = 'judul'; kosongkan(); $('layar-jeda').classList.add('mati'); $('judul').classList.remove('mati'); ulang(kemajuan.terakhir); P.arah = .25; tulisMain(); langkah(.016); gerakKamera(0, true);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    try { screen.orientation.unlock(); } catch { /* tidak didukung */ }
+  });
   // Dipakai untuk pengujian otomatis: lihat README
   window.KANCIL = {
     langkah, mainkan, adegan, gambar: () => { render.shadowMap.needsUpdate = true; render.render(adegan, kamera); }, berhenti: () => { henti = true; },

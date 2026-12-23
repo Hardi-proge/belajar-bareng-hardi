@@ -12,6 +12,8 @@ Kalau keliru, muncul petunjuk dan anak boleh mencoba lagi. Bintang: paling banya
 
 Hadiah: 10 level sebuah dunia selesai semua mendapat piala dunia itu, dan 100 level selesai semua mendapat mahkota yang lalu dipakai Kancil.
 
+Keluar: tekan Jeda lalu Keluar untuk kembali ke layar awal, lalu Keluar di layar awal untuk membuka Pulau Main.
+
 ## 100 level
 | Level | Dunia | Yang dipelajari |
 |---|---|---|
