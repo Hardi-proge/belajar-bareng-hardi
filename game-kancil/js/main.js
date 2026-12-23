@@ -172,6 +172,13 @@
     kartu(m.teman, `${m.nama} minta ${kalimat(m, true)}`, slot);
     K.suara.ucap(`Halo Kancil! Aku ${m.nama}. Tolong ambilkan ${kalimat(m)}, ya!`);
   };
+  // Di HP: layar penuh dan mendatar. iPhone tidak mengizinkan kunci arah, jadi di sana muncul ajakan memutar HP.
+  const mendatar = async () => {
+    if (!K.hemat) return;
+    try { if (!document.fullscreenElement) await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch { /* tidak didukung */ }
+    try { await screen.orientation.lock('landscape'); } catch { /* tidak didukung */ }
+    setTimeout(() => { if (innerHeight > innerWidth && layar === 'main') { $('petunjuk').textContent = ''; $('putar').classList.remove('mati'); setTimeout(() => $('putar').classList.add('mati'), 5000); } }, 700);
+  };
   const mainkan = l => {
     kemajuan.terakhir = l; simpan();
     ulang(l); layar = 'main'; gerakKamera(0, true); kosongkan(); render.compile(adegan, kamera);
@@ -282,6 +289,7 @@
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('lompat').addEventListener(n, () => $('lompat').classList.remove('tekan')));
   $('lompat').addEventListener('click', e => { if (e.detail === 0) lompat(); });
   addEventListener('contextmenu', e => { if (e.target === $('layar') || e.target.closest?.('#lompat')) e.preventDefault(); });
+  ['main', 'lanjut', 'lagi', 'teruskan', 'ulangi', 'daftar'].forEach(i => $(i).addEventListener('click', e => { if (i !== 'daftar' || e.target.closest('button')) mendatar(); }));
   $('main').addEventListener('click', () => mainkan(level));
   $('lanjut').addEventListener('click', () => { mainkan(level === K.JUMLAH_LEVEL ? 1 : level + 1); });
   $('lagi').addEventListener('click', () => mainkan(level));
@@ -505,9 +513,21 @@
     // Bila dua kali tidak menolong, penyebabnya bukan gambar (misalnya mode hemat baterai), jadi berhenti menurunkan
     if (rata > 1 / 48 && tahap < TAHAP.length && siaSia < 2) { sebelumnya = rata; TAHAP[tahap++](); ukur(); }
   };
+  // Layar 120 atau 144 Hz: gambar tiap dua penyegaran (60 atau 72 kali per detik).
+  // Laju yang tetap terasa lebih halus daripada laju tinggi yang naik turun.
+  let pembagi = 1, urutan = 0, segar = 0;
+  const jarakSegar = [];
+  const ukurLayar = ms => {
+    if (segar) jarakSegar.push(ms - segar);
+    segar = ms;
+    if (jarakSegar.length < 90) return;
+    const d = jarakSegar.sort((a, b) => a - b)[9]; jarakSegar.length = 0; // jarak pendek = laju asli layar
+    pembagi = K.batas(Math.round(1000 / 60 / d - .15), 1, 3);
+  };
   const bingkai = ms => {
     if (henti) return;
     requestAnimationFrame(bingkai);
+    if (K.hemat) { ukurLayar(ms); if (++urutan % pembagi) return; }
     const nyata = (ms - akhir) / 1000; akhir = ms;
     if (nyata <= 0 || nyata > 1) return;
     if (layar === 'peta' || layar === 'kamus') return; // tertutup penuh, tidak perlu digambar

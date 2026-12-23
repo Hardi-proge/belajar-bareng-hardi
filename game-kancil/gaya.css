@@ -117,6 +117,10 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--tinta);outline-offs
 #fakta img{width:76px;height:76px;flex:none}#fakta>span{font-weight:600;font-size:17px;line-height:1.25}#fakta b{display:block;font-weight:800;color:#b93a27}
 #menang #fakta~.besar{margin-top:18px}
 @media(max-height:480px){#fakta{position:absolute;left:var(--kiri);bottom:var(--bawah);max-width:236px}#menang{align-items:flex-end}#menang h2,#menang-bintang{align-self:center}#menang #menang-teks{display:none}#menang .besar{font-size:26px}#menang .sedang{font-size:16px;padding:12px 15px 8px}#fakta img{width:50px;height:50px}#fakta>span{font-size:14px}}
+#putar{position:fixed;left:50%;bottom:calc(var(--bawah) + 172px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:var(--tinta);color:var(--krem);font-weight:700;font-size:20px;line-height:1.1;padding:12px 20px 10px 14px;border-radius:24px;width:max-content;max-width:90vw;pointer-events:none}
+#putar svg{width:40px;height:40px;fill:none;stroke:var(--kuning);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(orientation:landscape){#putar{display:none!important}}
+
 /* HP dan tablet: semua tombol dan ikon dibuat besar untuk jari anak */
 @media(pointer:coarse){
   #lompat{width:148px;height:148px;right:calc(var(--kanan) + 2px);bottom:calc(var(--bawah) + 4px);font-size:21px;box-shadow:0 9px 0 var(--kuning-tua)}
