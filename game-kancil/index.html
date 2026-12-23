@@ -6,6 +6,10 @@
 <title>Kancil Panen Buah: game 3D belajar berhitung</title>
 <meta name="description" content="Game 3D gratis untuk anak. Bantu Kancil mengumpulkan buah untuk teman-temannya sambil belajar berhitung.">
 <meta name="theme-color" content="#5cc9d6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png">
+<link rel="apple-touch-icon" href="ikon/ikon-192.png">
+<meta name="apple-mobile-web-app-title" content="Kancil">
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
@@ -81,5 +85,6 @@
 <script src="js/tokoh.js"></script>
 <script src="js/suara.js"></script>
 <script src="js/main.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('sw.js').catch(() => {});</script>
 </body>
 </html>

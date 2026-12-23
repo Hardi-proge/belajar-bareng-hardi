@@ -5,6 +5,13 @@ Game 3D untuk anak umur sekitar 4 sampai 8 tahun. Kancil menjelajahi pulau-pulau
 ## Menjalankan
 Buka `game-kancil/index.html` di browser (klik dua kali juga bisa), atau lewat GitHub Pages di alamat `/game-kancil/`. Tidak perlu internet dan tidak perlu proses build.
 
+## Memasang di HP
+Buka alamat game di HP lewat GitHub Pages, lalu:
+- Android (Chrome): menu titik tiga, "Tambahkan ke layar utama" atau "Instal aplikasi".
+- iPhone (Safari): tombol Bagikan, "Tambahkan ke Layar Utama".
+
+Setelah dibuka sekali dengan internet, game bisa dimainkan tanpa internet (`sw.js`).
+
 ## Cara main
 | | Laptop | HP dan tablet |
 |---|---|---|
