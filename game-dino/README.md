@@ -49,7 +49,7 @@ Makin jauh, tulangnya makin banyak dan makin dalam, telurnya makin mirip, dan ad
 - `js/bentuk.js`, `js/alat.js`: alat penyusun model
 - `gambar/`: gambar dino, makanan, dan piala, diambil dari model 3D yang sama
 
-Bentuk dan warna dino dibuat lucu, bukan tiruan ilmiah. Sebagian ukuran dan ceritanya dicocokkan dengan [Dino Directory](https://www.nhm.ac.uk/discover/dino-directory.html) dari Natural History Museum, London.
+Bentuk dan warna dino dibuat lucu, bukan tiruan ilmiah. Ukuran dan ceritanya dicocokkan dengan [Dino Directory](https://www.nhm.ac.uk/discover/dino-directory.html) dari Natural History Museum, London, dan artikel Wikipedia bahasa Inggris tiap dino. Kalau perkiraan panjangnya berbeda-beda, dipakai rentang atau angka museum.
 
 Untuk pengujian, `window.DINO` menyediakan `berhenti()`, `langkah(detik)`, `mainkan(level)`, `cara()` (gerakan benar berikutnya), `bukaPulau()`, `status()`, dan `gambar()`.
 
