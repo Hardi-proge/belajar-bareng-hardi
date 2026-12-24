@@ -241,3 +241,4 @@ body.main #judul,body.main #menang{display:none}
 #palet #aksi:disabled{opacity:.5}
 @media(orientation:landscape){#palet.rapat #keping img{width:100%}#palet.rapat #keping button{font-size:10.5px}#palet.ikon #keping button{font-size:0}}
 @media(max-height:345px) and (orientation:landscape){#hadiah{margin-top:5px;padding:2px 16px 2px 6px}#hadiah img{width:46px;height:46px}#hadiah small{display:none}#hadiah em{margin-top:0}#menang-tombol{margin-top:8px!important}}
+#hud:has(#naik:not(.mati))~#seru{top:19%;font-size:min(12vmin,92px,calc(90vw/var(--n)))} /* selama naik kereta: kecil dan di atas, supaya relnya tetap terlihat */
