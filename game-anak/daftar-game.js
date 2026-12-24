@@ -57,4 +57,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengikuti urutan resep, menakar setengah dan seperempat, menghitung bahan, dan mengenal masakan daerah. Ada 100 masakan dan mode masak bebas.',
     simpanan: 'koki-kemajuan',
   },
+  {
+    nama: 'Taman Roller Coaster',
+    alamat: '../game-coaster/',
+    gambar: 'gambar/pulau-coaster.webp',
+    ajakan: 'Susun rel sendiri, lalu naik keretanya bersama Kancil.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal kiri dan kanan, tinggi dan rendah, merencanakan jalur, dan memecahkan masalah. Ada 100 level, 10 wahana, dan taman yang bisa disusun bebas.',
+    simpanan: 'coaster-kemajuan',
+  },
 ];
