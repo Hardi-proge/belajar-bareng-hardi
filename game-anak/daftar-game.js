@@ -66,4 +66,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal kiri dan kanan, tinggi dan rendah, merencanakan jalur, dan memecahkan masalah. Ada 100 level, 10 wahana, dan taman yang bisa disusun bebas.',
     simpanan: 'coaster-kemajuan',
   },
+  {
+    nama: 'Pulau Dino',
+    alamat: '../game-dino/',
+    gambar: 'gambar/pulau-dino.webp',
+    ajakan: 'Gali fosil, tetaskan telur, lalu rawat dino sampai besar.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal 20 dinosaurus dan tulangnya, mencocokkan bentuk dan corak, menghitung makanan, dan merawat hewan. Ada 100 level, buku dino, dan pulau untuk dino yang sudah besar.',
+    simpanan: 'dino-kemajuan',
+  },
 ];
