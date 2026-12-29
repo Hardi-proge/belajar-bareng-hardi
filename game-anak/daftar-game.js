@@ -76,6 +76,15 @@ window.DAFTAR_GAME = [
     simpanan: 'dino-kemajuan',
   },
   {
+    nama: 'Kebun Pak Tani',
+    alamat: '../game-kebun/',
+    gambar: 'gambar/pulau-kebun.webp',
+    ajakan: 'Tanam, siram, dan panen sambil berhitung bersama Pak Tani.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Membilang, tambah, kurang, puluhan, perkalian, dan pembagian lewat benda yang dipegang sendiri. Ada 100 level, 20 tanaman, dan kebun yang bisa ditanami bebas.',
+    simpanan: 'kebun-kemajuan',
+  },
+  {
     nama: 'Penyelam Laut Nusantara',
     alamat: '../game-laut/',
     gambar: 'gambar/pulau-laut.webp',
