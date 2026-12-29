@@ -75,4 +75,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal 20 dinosaurus dan tulangnya, mencocokkan bentuk dan corak, menghitung makanan, dan merawat hewan. Ada 100 level, buku dino, dan pulau untuk dino yang sudah besar.',
     simpanan: 'dino-kemajuan',
   },
+  {
+    nama: 'Dokter Hewan Cilik',
+    alamat: '../game-dokter/',
+    gambar: 'gambar/pulau-dokter.webp',
+    ajakan: 'Periksa, obati, dan rawat hewan sampai sehat bersama Dokter Kancil.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal bagian tubuh, makanan yang cocok untuk 20 hewan, dan kebiasaan sehat seperti cuci tangan dan sikat gigi. Ada 100 level, buku hewan, dan taman untuk hewan yang sudah sembuh.',
+    simpanan: 'dokter-kemajuan',
+  },
 ];
