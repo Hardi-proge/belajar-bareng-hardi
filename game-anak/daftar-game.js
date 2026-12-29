@@ -84,4 +84,13 @@ window.DAFTAR_GAME = [
     belajar: 'Membilang, tambah, kurang, puluhan, perkalian, dan pembagian lewat benda yang dipegang sendiri. Ada 100 level, 20 tanaman, dan kebun yang bisa ditanami bebas.',
     simpanan: 'kebun-kemajuan',
   },
+  {
+    nama: 'Penyelam Laut Nusantara',
+    alamat: '../game-laut/',
+    gambar: 'gambar/pulau-laut.webp',
+    ajakan: 'Naik kapal selam, temukan hewan laut, dan bersihkan sampahnya.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal 20 hewan laut Indonesia dan makanannya, memilah sampah, menghitung, mengurutkan, melanjutkan pola, dan menjaga laut. Ada 100 level, buku hewan, dan taman laut yang bisa dihias bebas.',
+    simpanan: 'laut-kemajuan',
+  },
 ];
