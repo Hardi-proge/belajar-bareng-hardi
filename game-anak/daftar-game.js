@@ -93,4 +93,13 @@ window.DAFTAR_GAME = [
     belajar: 'Mengenal 20 hewan laut Indonesia dan makanannya, memilah sampah, menghitung, mengurutkan, melanjutkan pola, dan menjaga laut. Ada 100 level, buku hewan, dan taman laut yang bisa dihias bebas.',
     simpanan: 'laut-kemajuan',
   },
+  {
+    nama: 'Dokter Hewan Cilik',
+    alamat: '../game-dokter/',
+    gambar: 'gambar/pulau-dokter.webp',
+    ajakan: 'Periksa, obati, dan rawat hewan sampai sehat bersama Dokter Kancil.',
+    umur: '4 sampai 9 tahun',
+    belajar: 'Mengenal bagian tubuh, makanan yang cocok untuk 20 hewan, dan kebiasaan sehat seperti cuci tangan dan sikat gigi. Ada 100 level, buku hewan, dan taman untuk hewan yang sudah sembuh.',
+    simpanan: 'dokter-kemajuan',
+  },
 ];
